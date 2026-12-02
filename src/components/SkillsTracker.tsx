@@ -134,12 +134,12 @@ export default function SkillsTracker({
   };
 
   const handleDeleteSkill = (skillId: string, skillName: string) => {
-    if (!confirm(`Delete "${skillName}"? Your progress will be kept but the skill won't be visible.`)) return;
+    if (!confirm(`确定要删除「${skillName}」吗？你的进度数据仍会保留，但该技能将不再显示。`)) return;
     onUpdateSkillDefinitions(skillDefinitions.filter(s => s.id !== skillId));
   };
 
   const handleResetSkills = () => {
-    if (confirm('Reset all skills to defaults? Your progress will be kept.')) {
+    if (confirm('确定要恢复默认技能列表吗？你的已有进度将被保留。')) {
       onUpdateSkillDefinitions(DEFAULT_SKILL_DEFINITIONS);
     }
   };
@@ -197,12 +197,12 @@ export default function SkillsTracker({
         <div className="card text-center">
           <Trophy size={20} className="text-accent-secondary mx-auto mb-2" />
           <p className="font-display text-3xl font-bold">{totalUnlocked}</p>
-          <p className="text-text-muted text-xs">Skills Started</p>
+          <p className="text-text-muted text-xs">已开启技能</p>
         </div>
         <div className="card text-center bg-gradient-to-br from-accent-secondary/20 to-bg-card">
           <div className="text-2xl mb-2">⭐</div>
           <p className="font-display text-3xl font-bold text-accent-secondary">{fullyMastered}</p>
-          <p className="text-text-muted text-xs">Mastered</p>
+          <p className="text-text-muted text-xs">已完全掌握</p>
         </div>
       </div>
 
@@ -216,7 +216,7 @@ export default function SkillsTracker({
               : 'bg-bg-tertiary text-text-muted hover:text-white'
           }`}
         >
-          All
+          全部
         </button>
         {(['pull', 'push', 'core', 'legs'] as const).map(cat => (
           <button
@@ -250,14 +250,14 @@ export default function SkillsTracker({
             return (
               <div key={skillDef.id} className="card p-4 space-y-3 border border-accent-primary/30">
                 <div className="flex items-center justify-between">
-                  <h4 className="font-medium text-text-primary">Edit Skill</h4>
+                  <h4 className="font-medium text-text-primary">编辑技能</h4>
                   <button onClick={handleCancelEdit} className="text-text-muted hover:text-text-primary">
                     <X size={16} />
                   </button>
                 </div>
 
                 <div>
-                  <label className="text-text-muted text-xs mb-1 block">Name</label>
+                  <label className="text-text-muted text-xs mb-1 block">名称</label>
                   <input
                     type="text"
                     value={editedSkill.name}
@@ -269,16 +269,16 @@ export default function SkillsTracker({
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="text-text-muted text-xs mb-1 block">Category</label>
+                    <label className="text-text-muted text-xs mb-1 block">分类</label>
                     <select
                       value={editedSkill.category}
                       onChange={(e) => setEditedSkill({ ...editedSkill, category: e.target.value as SkillCategory })}
                       className="w-full"
                     >
-                      <option value="pull">Pull</option>
-                      <option value="push">Push</option>
-                      <option value="core">Core</option>
-                      <option value="legs">Legs</option>
+                      <option value="pull">拉</option>
+                      <option value="push">推</option>
+                      <option value="core">核心</option>
+                      <option value="legs">腿</option>
                     </select>
                   </div>
                   <div className="flex items-end">
@@ -289,13 +289,13 @@ export default function SkillsTracker({
                         onChange={(e) => setEditedSkill({ ...editedSkill, isHoldBased: e.target.checked })}
                         className="w-4 h-4"
                       />
-                      Hold-based
+                      静态保持类（计秒）
                     </label>
                   </div>
                 </div>
 
                 <div>
-                  <label className="text-text-muted text-xs mb-1 block">Progressions</label>
+                  <label className="text-text-muted text-xs mb-1 block">进阶阶段</label>
                   <div className="space-y-2">
                     {editedSkill.progressions.map((prog, index) => (
                       <div key={index} className="flex gap-2">
@@ -305,7 +305,7 @@ export default function SkillsTracker({
                           value={prog}
                           onChange={(e) => updateProgressionStep(index, e.target.value)}
                           className="flex-1"
-                          placeholder={`Step ${index + 1}`}
+                          placeholder={`第 ${index + 1} 阶`}
                         />
                         {editedSkill.progressions.length > 1 && (
                           <button
@@ -321,17 +321,17 @@ export default function SkillsTracker({
                       onClick={addProgressionStep}
                       className="text-accent-primary text-sm flex items-center gap-1"
                     >
-                      <Plus size={14} /> Add step
+                      <Plus size={14} /> 添加阶段
                     </button>
                   </div>
                 </div>
 
                 <div className="flex gap-2 pt-2">
                   <button onClick={handleSaveSkill} className="btn-primary flex-1 py-2 text-sm flex items-center justify-center gap-1">
-                    <Check size={14} /> Save
+                    <Check size={14} /> 保存
                   </button>
                   <button onClick={handleCancelEdit} className="btn-secondary flex-1 py-2 text-sm">
-                    Cancel
+                    取消
                   </button>
                 </div>
               </div>
@@ -358,10 +358,10 @@ export default function SkillsTracker({
                   <div className="text-left">
                     <h4 className="font-semibold">{skillDef.name}</h4>
                     <p className="text-text-muted text-xs">
-                      {currentStep >= 0 ? skillDef.progressions[currentStep] : 'Not started'}
+                      {currentStep >= 0 ? skillDef.progressions[currentStep] : '尚未解锁'}
                       {skillDef.isHoldBased && progress?.holdTime && (
                         <span className="ml-2 text-accent-primary">
-                          {progress.holdTime}s
+                          {progress.holdTime}秒
                         </span>
                       )}
                     </p>
@@ -394,13 +394,13 @@ export default function SkillsTracker({
                       onClick={() => handleStartEditSkill(skillDef)}
                       className="flex items-center gap-1 text-sm text-text-muted hover:text-accent-primary transition-colors"
                     >
-                      <Pencil size={14} /> Edit skill
+                      <Pencil size={14} /> 编辑技能
                     </button>
                     <button
                       onClick={() => handleDeleteSkill(skillDef.id, skillDef.name)}
                       className="flex items-center gap-1 text-sm text-text-muted hover:text-accent-danger transition-colors"
                     >
-                      <Trash2 size={14} /> Delete
+                      <Trash2 size={14} /> 删除
                     </button>
                   </div>
 
@@ -443,10 +443,10 @@ export default function SkillsTracker({
                             {step}
                           </span>
                           {isNext && (
-                            <span className="text-xs text-accent-primary">Tap to unlock</span>
+                            <span className="text-xs text-accent-primary">点击解锁</span>
                           )}
                           {isCurrent && (
-                            <span className="text-xs text-accent-primary">Current</span>
+                            <span className="text-xs text-accent-primary">当前阶段</span>
                           )}
                         </button>
                       );
@@ -458,7 +458,7 @@ export default function SkillsTracker({
                     <div className="bg-bg-tertiary rounded-lg p-4">
                       <div className="flex items-center gap-2 mb-3">
                         <Timer size={16} className="text-accent-primary" />
-                        <span className="text-sm font-medium">Hold Time</span>
+                        <span className="text-sm font-medium">静态保持时间</span>
                       </div>
                       <div className="flex items-center gap-4">
                         <input
@@ -468,10 +468,10 @@ export default function SkillsTracker({
                           placeholder="0"
                           className="w-24 text-center"
                         />
-                        <span className="text-text-muted">seconds</span>
+                        <span className="text-text-muted">秒</span>
                         {progress?.prHoldTime && progress.prHoldTime > 0 && (
                           <span className="text-accent-secondary text-sm ml-auto">
-                            PR: {progress.prHoldTime}s
+                            最佳: {progress.prHoldTime}秒
                           </span>
                         )}
                       </div>
@@ -481,7 +481,7 @@ export default function SkillsTracker({
                   {/* Date Unlocked */}
                   {progress?.dateUnlocked && (
                     <p className="text-text-muted text-xs mt-3">
-                      Last progress: {formatDate(progress.dateUnlocked)}
+                      最近突破: {formatDate(progress.dateUnlocked)}
                     </p>
                   )}
                 </div>
@@ -495,36 +495,36 @@ export default function SkillsTracker({
       {showAddForm ? (
         <div className="card p-4 space-y-3 animate-scale-in">
           <div className="flex items-center justify-between">
-            <h4 className="font-medium text-text-primary">Add Custom Skill</h4>
+            <h4 className="font-medium text-text-primary">添加自定义技能</h4>
             <button onClick={() => setShowAddForm(false)} className="text-text-muted hover:text-text-primary">
               <X size={16} />
             </button>
           </div>
 
           <div>
-            <label className="text-text-muted text-xs mb-1 block">Name</label>
+            <label className="text-text-muted text-xs mb-1 block">名称</label>
             <input
               type="text"
               value={newSkill.name}
               onChange={(e) => setNewSkill({ ...newSkill, name: e.target.value })}
               className="w-full"
-              placeholder="Skill name"
+              placeholder="技能名称"
               autoFocus
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-text-muted text-xs mb-1 block">Category</label>
+              <label className="text-text-muted text-xs mb-1 block">分类</label>
               <select
                 value={newSkill.category}
                 onChange={(e) => setNewSkill({ ...newSkill, category: e.target.value as SkillCategory })}
                 className="w-full"
               >
-                <option value="pull">Pull</option>
-                <option value="push">Push</option>
-                <option value="core">Core</option>
-                <option value="legs">Legs</option>
+                <option value="pull">拉</option>
+                <option value="push">推</option>
+                <option value="core">核心</option>
+                <option value="legs">腿</option>
               </select>
             </div>
             <div className="flex items-end">
@@ -535,13 +535,13 @@ export default function SkillsTracker({
                   onChange={(e) => setNewSkill({ ...newSkill, isHoldBased: e.target.checked })}
                   className="w-4 h-4"
                 />
-                Hold-based
+                静态保持类（计秒）
               </label>
             </div>
           </div>
 
           <div>
-            <label className="text-text-muted text-xs mb-1 block">Progressions</label>
+            <label className="text-text-muted text-xs mb-1 block">进阶阶段</label>
             <div className="space-y-2">
               {newSkill.progressions.map((prog, index) => (
                 <div key={index} className="flex gap-2">
@@ -551,7 +551,7 @@ export default function SkillsTracker({
                     value={prog}
                     onChange={(e) => updateProgressionStep(index, e.target.value)}
                     className="flex-1"
-                    placeholder={`Step ${index + 1}`}
+                    placeholder={`第 ${index + 1} 阶`}
                   />
                   {newSkill.progressions.length > 1 && (
                     <button
@@ -567,13 +567,13 @@ export default function SkillsTracker({
                 onClick={addProgressionStep}
                 className="text-accent-primary text-sm flex items-center gap-1"
               >
-                <Plus size={14} /> Add step
+                <Plus size={14} /> 添加阶段
               </button>
             </div>
           </div>
 
           <button onClick={handleAddSkill} className="btn-primary w-full">
-            Add Skill
+            添加技能
           </button>
         </div>
       ) : (
@@ -582,7 +582,7 @@ export default function SkillsTracker({
           className="w-full py-2 rounded-lg border-2 border-dashed border-white/10 text-text-muted hover:border-accent-primary/50 hover:text-accent-primary transition-all flex items-center justify-center gap-2 text-sm"
         >
           <Plus size={16} />
-          Add Custom Skill
+          添加自定义技能
         </button>
       )}
 
@@ -593,7 +593,7 @@ export default function SkillsTracker({
           className="w-full py-2 text-text-muted hover:text-accent-warning text-sm transition-colors flex items-center justify-center gap-2"
         >
           <RotateCcw size={14} />
-          Reset skills to defaults
+          恢复默认技能列表
         </button>
       )}
     </div>

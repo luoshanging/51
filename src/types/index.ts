@@ -27,15 +27,7 @@ export interface StrengthPR {
 }
 
 // Default exercises (kept for backwards compatibility)
-export type ExerciseName =
-  | 'Pull-ups'
-  | 'Dips'
-  | 'Push-ups'
-  | 'Rows'
-  | 'Squats'
-  | 'Pike Push-ups'
-  | 'Chin-ups'
-  | 'Diamond Push-ups';
+export type ExerciseName = string;
 
 // Skills tracking
 export interface SkillProgress {

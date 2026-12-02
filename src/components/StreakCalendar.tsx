@@ -14,9 +14,9 @@ interface StreakCalendarProps {
 
 type EditMode = 'logging' | 'workout' | null;
 
-const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
-const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
-                'July', 'August', 'September', 'October', 'November', 'December'];
+const DAYS = ['日', '一', '二', '三', '四', '五', '六'];
+const MONTHS = ['1月', '2月', '3月', '4月', '5月', '6月',
+                '7月', '8月', '9月', '10月', '11月', '12月'];
 
 // Calculate streak from array of dates
 function calculateStreakFromDates(dates: string[]): { currentStreak: number; longestStreak: number; lastLogDate?: string } {
@@ -202,7 +202,7 @@ export default function StreakCalendar({
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-white/10">
           <h2 className="font-display text-lg font-bold text-text-primary">
-            Streak Calendar
+            打卡日历
           </h2>
           <button
             onClick={onClose}
@@ -214,7 +214,7 @@ export default function StreakCalendar({
 
         {/* Edit Mode Selector */}
         <div className="p-4 border-b border-white/10">
-          <p className="text-xs text-text-muted mb-2">Tap to edit:</p>
+          <p className="text-xs text-text-muted mb-2">选择要编辑的打卡类型：</p>
           <div className="flex gap-2">
             <button
               onClick={() => setEditMode(editMode === 'logging' ? null : 'logging')}
@@ -225,7 +225,7 @@ export default function StreakCalendar({
               }`}
             >
               <Scale size={16} />
-              <span className="text-sm">Log Streak</span>
+              <span className="text-sm">体重记录</span>
               <span className="text-xs opacity-70">({loggingStreak.currentStreak})</span>
             </button>
             <button
@@ -237,13 +237,13 @@ export default function StreakCalendar({
               }`}
             >
               <Dumbbell size={16} />
-              <span className="text-sm">Workout</span>
+              <span className="text-sm">训练打卡</span>
               <span className="text-xs opacity-70">({workoutStreak.currentStreak})</span>
             </button>
           </div>
           {editMode && (
             <p className="text-xs text-text-muted mt-2 text-center">
-              Tap days to add/remove from {editMode === 'logging' ? 'log' : 'workout'} streak
+              点击日期即可添加或取消「{editMode === 'logging' ? '体重记录' : '训练打卡'}」
             </p>
           )}
         </div>
@@ -257,7 +257,7 @@ export default function StreakCalendar({
             <ChevronLeft size={20} className="text-text-muted" />
           </button>
           <h3 className="font-display font-semibold text-text-primary">
-            {MONTHS[currentMonth.getMonth()]} {currentMonth.getFullYear()}
+            {currentMonth.getFullYear()}年 {MONTHS[currentMonth.getMonth()]}
           </h3>
           <button
             onClick={nextMonth}
@@ -327,11 +327,11 @@ export default function StreakCalendar({
           <div className="flex items-center justify-center gap-4 text-xs text-text-muted">
             <div className="flex items-center gap-1">
               <div className="w-2 h-2 rounded-full bg-accent-primary" />
-              <span>Log</span>
+              <span>体重记录</span>
             </div>
             <div className="flex items-center gap-1">
               <div className="w-2 h-2 rounded-full bg-accent-success" />
-              <span>Workout</span>
+              <span>训练打卡</span>
             </div>
           </div>
         </div>
@@ -341,22 +341,22 @@ export default function StreakCalendar({
           <div className="bg-bg-tertiary rounded-lg p-3 text-center">
             <div className="flex items-center justify-center gap-1 mb-1">
               <Scale size={14} className="text-accent-primary" />
-              <span className="text-xs text-text-muted">Log Streak</span>
+              <span className="text-xs text-text-muted">连续记录</span>
             </div>
             <p className="font-display font-bold text-accent-primary">
-              {loggingStreak.currentStreak} days
+              {loggingStreak.currentStreak} 天
             </p>
-            <p className="text-xs text-text-muted">Best: {loggingStreak.longestStreak}</p>
+            <p className="text-xs text-text-muted">最佳: {loggingStreak.longestStreak} 天</p>
           </div>
           <div className="bg-bg-tertiary rounded-lg p-3 text-center">
             <div className="flex items-center justify-center gap-1 mb-1">
               <Dumbbell size={14} className="text-accent-success" />
-              <span className="text-xs text-text-muted">Workout Streak</span>
+              <span className="text-xs text-text-muted">连续训练</span>
             </div>
             <p className="font-display font-bold text-accent-success">
-              {workoutStreak.currentStreak} days
+              {workoutStreak.currentStreak} 天
             </p>
-            <p className="text-xs text-text-muted">Best: {workoutStreak.longestStreak}</p>
+            <p className="text-xs text-text-muted">最佳: {workoutStreak.longestStreak} 天</p>
           </div>
         </div>
       </div>

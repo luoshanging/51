@@ -90,7 +90,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
   };
 
   const handleResetRecipes = () => {
-    if (confirm('Reset all recipes to defaults? This will remove all your changes.')) {
+    if (confirm('确定要将所有食谱恢复为默认设置吗？你的自定义修改将被清除。')) {
       onUpdateCustomRecipes(DEFAULT_RECIPES);
     }
   };
@@ -104,11 +104,11 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
   };
 
   const categories: { id: RecipeCategory; label: string; icon: typeof Clock }[] = [
-    { id: 'daily', label: 'Daily', icon: Clock },
-    { id: 'shakes', label: 'Shakes', icon: Coffee },
-    { id: 'icecream', label: 'Ice Cream', icon: IceCream },
-    { id: 'waffles', label: 'Waffles', icon: Grid3X3 },
-    { id: 'snacks', label: 'Snacks', icon: Cookie },
+    { id: 'daily', label: '每日安排', icon: Clock },
+    { id: 'shakes', label: '蛋白奶昔', icon: Coffee },
+    { id: 'icecream', label: '冰淇淋', icon: IceCream },
+    { id: 'waffles', label: '华夫饼', icon: Grid3X3 },
+    { id: 'snacks', label: '加餐小食', icon: Cookie },
   ];
 
   const toggleRecipe = (name: string) => {
@@ -131,7 +131,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
   };
 
   const handleRemoveMeal = (mealId: string, label: string) => {
-    if (confirm(`Remove "${label}" from your schedule?`)) {
+    if (confirm(`确定从计划表中移除「${label}」吗？`)) {
       removeMeal(mealId);
     }
   };
@@ -154,8 +154,8 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
     return (
       <div className="space-y-3">
         <div className="bg-bg-secondary rounded-2xl p-4 border border-white/5">
-          <h3 className="font-display font-semibold text-text-primary mb-1">IF Schedule: 16:8</h3>
-          <p className="text-text-muted text-sm">Eating window: {formatHour(ifWindowStart)} - {formatHour(ifWindowEnd)}</p>
+          <h3 className="font-display font-semibold text-text-primary mb-1">16:8 轻断食安排</h3>
+          <p className="text-text-muted text-sm">进食窗口：{formatHour(ifWindowStart)} - {formatHour(ifWindowEnd)}</p>
         </div>
 
         <div className="space-y-2">
@@ -177,7 +177,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
                       value={editMealLabel}
                       onChange={(e) => setEditMealLabel(e.target.value)}
                       className="flex-1 text-sm"
-                      placeholder="Meal name"
+                      placeholder="餐点名称"
                       autoFocus
                     />
                   </div>
@@ -186,7 +186,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
                     value={editMealDescription}
                     onChange={(e) => setEditMealDescription(e.target.value)}
                     className="w-full text-sm"
-                    placeholder="Description"
+                    placeholder="备注说明"
                   />
                   <div className="flex gap-2">
                     <button
@@ -194,13 +194,13 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
                       className="btn-primary flex-1 py-2 text-sm flex items-center justify-center gap-1"
                     >
                       <Check size={14} />
-                      Save
+                      保存
                     </button>
                     <button
                       onClick={() => setEditingMealId(null)}
                       className="btn-secondary flex-1 py-2 text-sm"
                     >
-                      Cancel
+                      取消
                     </button>
                   </div>
                 </div>
@@ -217,14 +217,14 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
                     <button
                       onClick={() => handleStartEditMeal(meal.id, meal.label, meal.description)}
                       className="p-2 text-text-muted hover:text-accent-primary transition-colors"
-                      title="Edit meal"
+                      title="编辑餐点"
                     >
                       <Pencil size={14} />
                     </button>
                     <button
                       onClick={() => handleRemoveMeal(meal.id, meal.label)}
                       className="p-2 text-text-muted hover:text-accent-danger transition-colors"
-                      title="Remove meal"
+                      title="移除餐点"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -240,8 +240,8 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
               <span className="font-display font-bold text-accent-primary">{trainingTime}</span>
             </div>
             <div className="flex-1">
-              <p className="font-medium text-text-primary">Training (fasted)</p>
-              <p className="text-text-muted text-sm">Gym session</p>
+              <p className="font-medium text-text-primary">空腹训练</p>
+              <p className="text-text-muted text-sm">健身房 / 力量训练</p>
             </div>
           </div>
         </div>
@@ -250,7 +250,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
         {showAddMealForm ? (
           <div className="card p-4 space-y-3 animate-scale-in">
             <div className="flex items-center justify-between">
-              <h4 className="font-medium text-text-primary">Add Meal</h4>
+              <h4 className="font-medium text-text-primary">添加餐点</h4>
               <button
                 onClick={() => setShowAddMealForm(false)}
                 className="text-text-muted hover:text-text-primary"
@@ -259,29 +259,29 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
               </button>
             </div>
             <div>
-              <label className="text-text-muted text-xs mb-1 block">Name</label>
+              <label className="text-text-muted text-xs mb-1 block">名称</label>
               <input
                 type="text"
                 value={newMeal.label}
                 onChange={(e) => setNewMeal({ ...newMeal, label: e.target.value })}
-                placeholder="e.g., Pre-workout snack"
+                placeholder="例如：练前加餐"
                 className="w-full"
                 autoFocus
               />
             </div>
             <div>
-              <label className="text-text-muted text-xs mb-1 block">Description</label>
+              <label className="text-text-muted text-xs mb-1 block">说明</label>
               <input
                 type="text"
                 value={newMeal.description}
                 onChange={(e) => setNewMeal({ ...newMeal, description: e.target.value })}
-                placeholder="e.g., Light protein"
+                placeholder="例如：少量碳水 + 蛋白"
                 className="w-full"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
               <div>
-                <label className="text-text-muted text-xs mb-1 block">Hours after IF start</label>
+                <label className="text-text-muted text-xs mb-1 block">进食窗口开始后（小时）</label>
                 <input
                   type="number"
                   min="0"
@@ -293,7 +293,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
                 />
               </div>
               <div>
-                <label className="text-text-muted text-xs mb-1 block">Minutes</label>
+                <label className="text-text-muted text-xs mb-1 block">分钟</label>
                 <input
                   type="number"
                   min="0"
@@ -306,7 +306,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
               </div>
             </div>
             <button onClick={handleAddMeal} className="btn-primary w-full">
-              Add Meal
+              添加餐点
             </button>
           </div>
         ) : (
@@ -315,7 +315,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
             className="w-full py-2 rounded-lg border-2 border-dashed border-white/10 text-text-muted hover:border-accent-primary/50 hover:text-accent-primary transition-all flex items-center justify-center gap-2 text-sm"
           >
             <Plus size={16} />
-            Add Meal
+            添加餐点
           </button>
         )}
 
@@ -323,13 +323,13 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
         {hasCustomMeals && (
           <button
             onClick={() => {
-              if (confirm('Reset schedule to defaults? This will remove all custom meals.')) {
+              if (confirm('确定要恢复默认餐点时间表吗？自定义餐点将被清除。')) {
                 resetMealsToDefaults();
               }
             }}
             className="w-full py-2 text-text-muted hover:text-accent-warning text-sm transition-colors"
           >
-            Reset to defaults
+            恢复默认时间表
           </button>
         )}
       </div>
@@ -343,7 +343,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
       return (
         <div key={recipe.id} className="bg-bg-secondary rounded-xl border border-accent-primary/30 p-4 space-y-3">
           <div>
-            <label className="text-text-muted text-xs mb-1 block">Name</label>
+            <label className="text-text-muted text-xs mb-1 block">名称</label>
             <input
               type="text"
               value={editedRecipe.name}
@@ -353,7 +353,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
             />
           </div>
           <div>
-            <label className="text-text-muted text-xs mb-1 block">Ingredients</label>
+            <label className="text-text-muted text-xs mb-1 block">食材</label>
             <input
               type="text"
               value={editedRecipe.ingredients}
@@ -363,7 +363,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
           </div>
           <div className="grid grid-cols-3 gap-2">
             <div>
-              <label className="text-text-muted text-xs mb-1 block">Kcal</label>
+              <label className="text-text-muted text-xs mb-1 block">热量 (千卡)</label>
               <input
                 type="number"
                 value={editedRecipe.kcal}
@@ -372,7 +372,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
               />
             </div>
             <div>
-              <label className="text-text-muted text-xs mb-1 block">Protein</label>
+              <label className="text-text-muted text-xs mb-1 block">蛋白质</label>
               <input
                 type="text"
                 value={editedRecipe.protein}
@@ -381,7 +381,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
               />
             </div>
             <div>
-              <label className="text-text-muted text-xs mb-1 block">Carbs</label>
+              <label className="text-text-muted text-xs mb-1 block">碳水</label>
               <input
                 type="text"
                 value={editedRecipe.carbs}
@@ -393,10 +393,10 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
           <div className="flex gap-2">
             <button onClick={handleSaveRecipe} className="btn-primary flex-1 py-2 text-sm flex items-center justify-center gap-1">
               <Check size={14} />
-              Save
+              保存
             </button>
             <button onClick={handleCancelEditRecipe} className="btn-secondary flex-1 py-2 text-sm">
-              Cancel
+              取消
             </button>
           </div>
         </div>
@@ -415,28 +415,28 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
           <div className="flex-1">
             <h4 className="font-medium text-text-primary">{recipe.name}</h4>
             <div className="flex gap-4 mt-1">
-              <span className="text-accent-primary text-sm font-medium">{recipe.kcal} kcal</span>
-              <span className="text-text-muted text-sm">{recipe.protein} protein</span>
-              <span className="text-text-muted text-sm">{recipe.carbs} carbs</span>
+              <span className="text-accent-primary text-sm font-medium">{recipe.kcal} 千卡</span>
+              <span className="text-text-muted text-sm">蛋白 {recipe.protein}</span>
+              <span className="text-text-muted text-sm">碳水 {recipe.carbs}</span>
             </div>
           </div>
           <div className="flex items-center gap-1">
             <button
               onClick={(e) => { e.stopPropagation(); handleStartEditRecipe(recipe); }}
               className="p-2 text-text-muted hover:text-accent-primary transition-colors"
-              title="Edit recipe"
+              title="编辑食谱"
             >
               <Pencil size={14} />
             </button>
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                if (confirm(`Delete "${recipe.name}"?`)) {
+                if (confirm(`确定删除「${recipe.name}」吗？`)) {
                   handleDeleteRecipe(recipe.id);
                 }
               }}
               className="p-2 text-text-muted hover:text-accent-danger transition-colors"
-              title="Delete recipe"
+              title="删除食谱"
             >
               <Trash2 size={14} />
             </button>
@@ -460,7 +460,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
     showAddForm ? (
       <div className="card p-4 space-y-3 animate-scale-in">
         <div className="flex items-center justify-between">
-          <h4 className="font-medium text-text-primary">Add Recipe</h4>
+          <h4 className="font-medium text-text-primary">添加食谱</h4>
           <button
             onClick={() => setShowAddForm(false)}
             className="text-text-muted hover:text-text-primary"
@@ -471,7 +471,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
 
         {categoryOptions.length > 1 && (
           <div>
-            <label className="text-text-muted text-xs mb-1 block">Category</label>
+            <label className="text-text-muted text-xs mb-1 block">分类</label>
             <select
               value={newRecipe.category}
               onChange={(e) => setNewRecipe({ ...newRecipe, category: e.target.value as CustomRecipe['category'] })}
@@ -485,30 +485,30 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
         )}
 
         <div>
-          <label className="text-text-muted text-xs mb-1 block">Name</label>
+          <label className="text-text-muted text-xs mb-1 block">名称</label>
           <input
             type="text"
             value={newRecipe.name}
             onChange={(e) => setNewRecipe({ ...newRecipe, name: e.target.value })}
-            placeholder="Recipe name"
+            placeholder="食谱名称"
             className="w-full"
           />
         </div>
 
         <div>
-          <label className="text-text-muted text-xs mb-1 block">Ingredients</label>
+          <label className="text-text-muted text-xs mb-1 block">食材</label>
           <input
             type="text"
             value={newRecipe.ingredients}
             onChange={(e) => setNewRecipe({ ...newRecipe, ingredients: e.target.value })}
-            placeholder="List ingredients..."
+            placeholder="填写食材配方..."
             className="w-full"
           />
         </div>
 
         <div className="grid grid-cols-3 gap-2">
           <div>
-            <label className="text-text-muted text-xs mb-1 block">Kcal</label>
+            <label className="text-text-muted text-xs mb-1 block">热量 (千卡)</label>
             <input
               type="number"
               value={newRecipe.kcal}
@@ -518,7 +518,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
             />
           </div>
           <div>
-            <label className="text-text-muted text-xs mb-1 block">Protein</label>
+            <label className="text-text-muted text-xs mb-1 block">蛋白质</label>
             <input
               type="text"
               value={newRecipe.protein}
@@ -528,7 +528,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
             />
           </div>
           <div>
-            <label className="text-text-muted text-xs mb-1 block">Carbs</label>
+            <label className="text-text-muted text-xs mb-1 block">碳水</label>
             <input
               type="text"
               value={newRecipe.carbs}
@@ -540,7 +540,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
         </div>
 
         <button onClick={handleAddRecipe} className="btn-primary w-full">
-          Add Recipe
+          添加食谱
         </button>
       </div>
     ) : (
@@ -552,7 +552,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
         className="w-full py-2 rounded-lg border-2 border-dashed border-white/10 text-text-muted hover:border-accent-primary/50 hover:text-accent-primary transition-all flex items-center justify-center gap-2 text-sm"
       >
         <Plus size={16} />
-        Add Recipe
+        添加食谱
       </button>
     )
   );
@@ -560,22 +560,22 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
   const renderShakes = () => (
     <div className="space-y-3">
       <div className="bg-bg-secondary rounded-2xl p-4 border border-white/5">
-        <h3 className="font-display font-semibold text-text-primary mb-1">Protein Shakes</h3>
-        <p className="text-text-muted text-sm">Larger portions, replaces a meal (12:00)</p>
+        <h3 className="font-display font-semibold text-text-primary mb-1">蛋白奶昔</h3>
+        <p className="text-text-muted text-sm">高蛋白饱腹大份量，可替代一餐（如 12:00 首餐）</p>
       </div>
 
       <div className="space-y-2">
         {shakes.map(recipe => renderRecipeCard(recipe))}
       </div>
 
-      {renderAddRecipeForm([{ value: 'shakes', label: 'Shake' }])}
+      {renderAddRecipeForm([{ value: 'shakes', label: '蛋白奶昔' }])}
 
       <div className="bg-accent-primary/5 rounded-xl p-4 border border-accent-primary/20">
-        <h4 className="font-medium text-accent-primary mb-2">Instructions</h4>
+        <h4 className="font-medium text-accent-primary mb-2">制作步骤</h4>
         <ol className="text-text-secondary text-sm space-y-1 list-decimal list-inside">
-          <li>All ingredients in blender</li>
-          <li>Add water/ice cubes for consistency</li>
-          <li>Blend until smooth</li>
+          <li>将所有食材放入搅拌机</li>
+          <li>加入适量水或冰块调节浓稠度</li>
+          <li>搅拌至顺滑即可饮用</li>
         </ol>
       </div>
     </div>
@@ -584,27 +584,27 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
   const renderIceCream = () => (
     <div className="space-y-3">
       <div className="bg-bg-secondary rounded-2xl p-4 border border-white/5">
-        <h3 className="font-display font-semibold text-text-primary mb-1">Ninja Creami Recipes</h3>
-        <p className="text-text-muted text-sm">Smaller portions (~200 kcal), as snack or dessert</p>
+        <h3 className="font-display font-semibold text-text-primary mb-1">低卡高蛋白冰淇淋</h3>
+        <p className="text-text-muted text-sm">小份量（约 200 千卡），适合作为加餐或甜点</p>
       </div>
 
       <div className="space-y-2">
         {icecream.map(recipe => renderRecipeCard(recipe))}
       </div>
 
-      {renderAddRecipeForm([{ value: 'icecream', label: 'Ice Cream' }])}
+      {renderAddRecipeForm([{ value: 'icecream', label: '冰淇淋' }])}
 
       <div className="bg-accent-secondary/5 rounded-xl p-4 border border-accent-secondary/20">
-        <h4 className="font-medium text-accent-secondary mb-2">Instructions</h4>
+        <h4 className="font-medium text-accent-secondary mb-2">制作步骤</h4>
         <ol className="text-text-secondary text-sm space-y-1 list-decimal list-inside">
-          <li>Mix all ingredients smooth</li>
-          <li>Pour into Ninja pot</li>
-          <li>Freeze minimum 24 hours</li>
-          <li>Run on "Ice Cream" setting</li>
-          <li>Optionally run 2nd time for extra fluffy</li>
+          <li>将所有食材搅拌均匀至无颗粒</li>
+          <li>倒入冰淇淋机杯中</li>
+          <li>冷冻至少 24 小时</li>
+          <li>使用「Ice Cream」模式搅拌</li>
+          <li>如需更绵密蓬松可再搅拌一次</li>
         </ol>
         <p className="text-text-muted text-xs mt-3 italic">
-          Tip: Make 2-3 pots at once, always have supply ready.
+          小贴士：可一次准备 2-3 杯冷冻备用，随时可吃。
         </p>
       </div>
     </div>
@@ -613,41 +613,41 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
   const renderWaffles = () => (
     <div className="space-y-3">
       <div className="bg-bg-secondary rounded-2xl p-4 border border-white/5">
-        <h3 className="font-display font-semibold text-text-primary mb-1">Protein Waffles</h3>
-        <p className="text-text-muted text-sm">High-protein, low-carb waffles for meal prep</p>
+        <h3 className="font-display font-semibold text-text-primary mb-1">高蛋白华夫饼</h3>
+        <p className="text-text-muted text-sm">高蛋白低碳水华夫饼，适合提前备餐</p>
       </div>
 
       <div className="space-y-2">
         {waffles.map(recipe => renderRecipeCard(recipe))}
       </div>
 
-      {renderAddRecipeForm([{ value: 'waffles', label: 'Waffle' }])}
+      {renderAddRecipeForm([{ value: 'waffles', label: '华夫饼' }])}
 
       <div className="bg-accent-primary/5 rounded-xl p-4 border border-accent-primary/20">
-        <h4 className="font-medium text-accent-primary mb-2">Instructions</h4>
+        <h4 className="font-medium text-accent-primary mb-2">制作步骤</h4>
         <ol className="text-text-secondary text-sm space-y-1 list-decimal list-inside">
-          <li>Mix all ingredients in bowl (or blender for smoother batter)</li>
-          <li>Let batter rest 2-3 min (baking powder activates)</li>
-          <li>Preheat waffle iron + grease lightly</li>
-          <li>Pour batter, cook 3-4 min until golden</li>
-          <li>Cool and store in container for work</li>
+          <li>在碗中将所有食材拌匀（或用搅拌机打成细腻面糊）</li>
+          <li>静置面糊 2-3 分钟（让泡打粉充分起效）</li>
+          <li>预热华夫饼机并轻刷一层油</li>
+          <li>倒入面糊烘烤 3-4 分钟至金黄</li>
+          <li>晾凉后装盒保存，方便随身携带</li>
         </ol>
         <p className="text-text-muted text-xs mt-3 italic">
-          Storage: 3-4 days fridge, 2 weeks freezer. Reheat in toaster or pan (microwave makes them soggy).
+          保存建议：冷藏可放 3-4 天，冷冻可放 2 周。建议用平底锅或吐司机复热（微波炉会变软塌）。
         </p>
       </div>
 
       <div className="bg-bg-secondary rounded-xl p-4 border border-white/5">
-        <h4 className="font-medium text-text-primary mb-2">Low Carb Toppings</h4>
+        <h4 className="font-medium text-text-primary mb-2">低碳水搭配酱料</h4>
         <div className="grid grid-cols-2 gap-2 text-sm">
-          <div className="text-text-muted">Peanut butter (1 tbsp)</div>
-          <div className="text-text-secondary">~90 kcal, 2g carbs</div>
-          <div className="text-text-muted">Greek yogurt (50g)</div>
-          <div className="text-text-secondary">~50 kcal, 2g carbs</div>
-          <div className="text-text-muted">Sugar-free syrup</div>
-          <div className="text-text-secondary">~5 kcal, 0g carbs</div>
-          <div className="text-text-muted">Fresh berries (30g)</div>
-          <div className="text-text-secondary">~15 kcal, 3g carbs</div>
+          <div className="text-text-muted">花生酱（1 汤匙）</div>
+          <div className="text-text-secondary">约 90 千卡，2g 碳水</div>
+          <div className="text-text-muted">希腊酸奶（50g）</div>
+          <div className="text-text-secondary">约 50 千卡，2g 碳水</div>
+          <div className="text-text-muted">零卡糖浆</div>
+          <div className="text-text-secondary">约 5 千卡，0g 碳水</div>
+          <div className="text-text-muted">新鲜浆果（30g）</div>
+          <div className="text-text-secondary">约 15 千卡，3g 碳水</div>
         </div>
       </div>
     </div>
@@ -661,7 +661,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
         <div key={recipe.id} className="bg-bg-secondary rounded-xl border border-accent-primary/30 p-4 space-y-3">
           <div className="grid grid-cols-2 gap-3">
             <div className="col-span-2">
-              <label className="text-text-muted text-xs mb-1 block">Name</label>
+              <label className="text-text-muted text-xs mb-1 block">名称</label>
               <input
                 type="text"
                 value={editedRecipe.name}
@@ -671,7 +671,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
               />
             </div>
             <div>
-              <label className="text-text-muted text-xs mb-1 block">Kcal</label>
+              <label className="text-text-muted text-xs mb-1 block">热量 (千卡)</label>
               <input
                 type="number"
                 value={editedRecipe.kcal}
@@ -680,7 +680,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
               />
             </div>
             <div>
-              <label className="text-text-muted text-xs mb-1 block">Protein</label>
+              <label className="text-text-muted text-xs mb-1 block">蛋白质</label>
               <input
                 type="text"
                 value={editedRecipe.protein}
@@ -692,10 +692,10 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
           <div className="flex gap-2">
             <button onClick={handleSaveRecipe} className="btn-primary flex-1 py-2 text-sm flex items-center justify-center gap-1">
               <Check size={14} />
-              Save
+              保存
             </button>
             <button onClick={handleCancelEditRecipe} className="btn-secondary flex-1 py-2 text-sm">
-              Cancel
+              取消
             </button>
           </div>
         </div>
@@ -710,23 +710,23 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
         <span className="font-medium text-text-primary">{recipe.name}</span>
         <div className="flex items-center gap-3 text-sm">
           <span className="text-accent-primary font-medium">{recipe.kcal}</span>
-          <span className="text-text-muted">{recipe.protein}p</span>
-          <span className="text-text-muted">{recipe.carbs}c</span>
+          <span className="text-text-muted">蛋 {recipe.protein}</span>
+          <span className="text-text-muted">碳 {recipe.carbs}</span>
           <button
             onClick={() => handleStartEditRecipe(recipe)}
             className="p-1 text-text-muted hover:text-accent-primary transition-colors"
-            title="Edit snack"
+            title="编辑加餐"
           >
             <Pencil size={14} />
           </button>
           <button
             onClick={() => {
-              if (confirm(`Delete "${recipe.name}"?`)) {
+              if (confirm(`确定删除「${recipe.name}」吗？`)) {
                 handleDeleteRecipe(recipe.id);
               }
             }}
             className="p-1 text-text-muted hover:text-accent-danger transition-colors"
-            title="Delete snack"
+            title="删除加餐"
           >
             <Trash2 size={14} />
           </button>
@@ -740,7 +740,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
       <div>
         <div className="flex items-center gap-2 mb-3">
           <Utensils size={18} className="text-text-muted" />
-          <h3 className="font-display font-semibold text-text-primary">Savory / Hartig</h3>
+          <h3 className="font-display font-semibold text-text-primary">咸口加餐</h3>
         </div>
         <div className="space-y-2">
           {savorySnacks.map(snack => renderSnackCard(snack))}
@@ -750,7 +750,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
       <div>
         <div className="flex items-center gap-2 mb-3">
           <Cookie size={18} className="text-text-muted" />
-          <h3 className="font-display font-semibold text-text-primary">Sweet (no sugar) / Zoet</h3>
+          <h3 className="font-display font-semibold text-text-primary">甜口加餐（无添加糖）</h3>
         </div>
         <div className="space-y-2">
           {sweetSnacks.map(snack => renderSnackCard(snack))}
@@ -758,8 +758,8 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
       </div>
 
       {renderAddRecipeForm([
-        { value: 'snacks-savory', label: 'Savory Snack' },
-        { value: 'snacks-sweet', label: 'Sweet Snack' }
+        { value: 'snacks-savory', label: '咸口加餐' },
+        { value: 'snacks-sweet', label: '甜口加餐' }
       ])}
     </div>
   );
@@ -784,8 +784,8 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-2xl font-bold text-text-primary">Recipes</h2>
-        <p className="text-text-muted">Your meal plan & recipes</p>
+        <h2 className="font-display text-2xl font-bold text-text-primary">食谱与饮食</h2>
+        <p className="text-text-muted">你的每日饮食计划与健身食谱库</p>
       </div>
 
       {/* Category Tabs */}
@@ -816,7 +816,7 @@ export default function RecipesTracker({ customRecipes, onUpdateCustomRecipes }:
           className="w-full py-2 text-text-muted hover:text-accent-warning text-sm transition-colors flex items-center justify-center gap-2"
         >
           <RotateCcw size={14} />
-          Reset recipes to defaults
+          恢复默认食谱
         </button>
       )}
     </div>

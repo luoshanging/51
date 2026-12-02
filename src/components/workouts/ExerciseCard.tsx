@@ -61,7 +61,7 @@ export default function ExerciseCard({ exercise, template, lastExercise, onChang
               {exercise.name}
             </h3>
             <p className="text-xs text-text-muted">
-              {completedSets}/{totalSets} sets completed
+              已完成 {completedSets}/{totalSets} 组
             </p>
           </div>
         </div>
@@ -87,10 +87,10 @@ export default function ExerciseCard({ exercise, template, lastExercise, onChang
         <div className="px-4 pb-4 space-y-2 animate-slide-up">
           {/* Column headers */}
           <div className="flex items-center gap-3 px-3 text-xs text-text-muted">
-            <span className="w-6 text-center">Set</span>
-            <span className="flex-1 text-center">Reps</span>
-            {isWeighted && <span className="flex-1 text-center">Weight</span>}
-            <span className="w-8 text-center">Done</span>
+            <span className="w-6 text-center">组数</span>
+            <span className="flex-1 text-center">次数</span>
+            {isWeighted && <span className="flex-1 text-center">重量</span>}
+            <span className="w-8 text-center">完成</span>
           </div>
 
           {/* Sets */}
@@ -112,14 +112,14 @@ export default function ExerciseCard({ exercise, template, lastExercise, onChang
               className="flex-1 py-2 rounded-lg bg-bg-tertiary text-text-muted hover:bg-bg-secondary transition-colors flex items-center justify-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed"
             >
               <Minus size={16} />
-              <span className="text-sm">Remove Set</span>
+              <span className="text-sm">减少一组</span>
             </button>
             <button
               onClick={handleAddSet}
               className="flex-1 py-2 rounded-lg bg-accent-primary/20 text-accent-primary hover:bg-accent-primary/30 transition-colors flex items-center justify-center gap-1"
             >
               <Plus size={16} />
-              <span className="text-sm">Add Set</span>
+              <span className="text-sm">增加一组</span>
             </button>
           </div>
 
@@ -129,7 +129,7 @@ export default function ExerciseCard({ exercise, template, lastExercise, onChang
               <textarea
                 value={exercise.notes || ''}
                 onChange={(e) => onChange({ ...exercise, notes: e.target.value })}
-                placeholder="Notes for this exercise..."
+                placeholder="填写该动作的训练备注..."
                 className="w-full h-16 resize-none text-sm"
               />
             </div>
@@ -139,7 +139,7 @@ export default function ExerciseCard({ exercise, template, lastExercise, onChang
               className="w-full pt-2 mt-2 border-t border-white/5 text-xs text-text-muted hover:text-text-primary transition-colors flex items-center justify-center gap-1"
             >
               <MessageSquare size={12} />
-              Add note
+              添加备注
             </button>
           )}
 
@@ -150,7 +150,7 @@ export default function ExerciseCard({ exercise, template, lastExercise, onChang
               className="w-full py-2 mt-2 rounded-lg bg-accent-danger/10 text-accent-danger hover:bg-accent-danger/20 transition-colors flex items-center justify-center gap-2 text-sm"
             >
               <Trash2 size={14} />
-              Remove Exercise
+              移除动作
             </button>
           )}
         </div>

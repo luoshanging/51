@@ -39,10 +39,10 @@ export default function SetRow({ set, isWeighted, lastSet, onChange }: SetRowPro
           inputMode="numeric"
           value={set.reps || ''}
           onChange={(e) => handleRepsChange(e.target.value)}
-          placeholder={lastSet ? `${lastSet.reps}` : 'Reps'}
+          placeholder={lastSet ? `${lastSet.reps}` : '次数'}
           className="w-full bg-transparent border-none p-0 text-center text-text-primary placeholder:text-text-muted/50 focus:outline-none focus:ring-0"
         />
-        <span className="text-xs text-text-muted block text-center">reps</span>
+        <span className="text-xs text-text-muted block text-center">次</span>
       </div>
 
       {/* Weight input (only for weighted) */}

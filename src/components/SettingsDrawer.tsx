@@ -189,7 +189,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
   const handleAddPhase = () => {
     const newPhase: Phase = {
       id: `phase-${Date.now()}`,
-      name: 'New Phase',
+      name: '新阶段',
       startDate: new Date().toISOString().split('T')[0],
       endDate: new Date(Date.now() + 90 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], // 90 days from now
       calories: 2200,
@@ -305,7 +305,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
       >
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-white/10">
-          <h2 className="font-display text-xl font-bold text-text-primary">Settings</h2>
+          <h2 className="font-display text-xl font-bold text-text-primary">设置</h2>
           <button
             onClick={onClose}
             className="p-2 rounded-lg hover:bg-white/5 transition-colors"
@@ -321,7 +321,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <User size={18} className="text-accent-primary" />
-                <h3 className="font-display font-semibold text-text-primary">Your Profile</h3>
+                <h3 className="font-display font-semibold text-text-primary">个人资料</h3>
               </div>
               {!isEditingProfile ? (
                 <button
@@ -329,7 +329,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                   className="flex items-center gap-1 text-xs text-accent-primary hover:text-accent-primary/80 transition-colors"
                 >
                   <Edit2 size={12} />
-                  Edit
+                  编辑
                 </button>
               ) : (
                 <div className="flex gap-2">
@@ -352,37 +352,39 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
             {!isEditingProfile ? (
               <div className="bg-bg-secondary rounded-xl p-4 border border-white/5 space-y-3">
                 <div className="flex items-center justify-between">
-                  <span className="text-text-muted text-sm">Name</span>
-                  <span className="font-medium text-text-primary">{profile.name}</span>
+                  <span className="text-text-muted text-sm">昵称</span>
+                  <span className="font-medium text-text-primary">{profile.name || '未设置'}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-text-muted text-sm">Gender</span>
-                  <span className="font-medium text-text-primary capitalize">{profile.gender || 'Not set'}</span>
+                  <span className="text-text-muted text-sm">性别</span>
+                  <span className="font-medium text-text-primary">
+                    {profile.gender === 'male' ? '男' : profile.gender === 'female' ? '女' : profile.gender === 'other' ? '其他' : '未设置'}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-text-muted text-sm">Age</span>
-                  <span className="font-medium text-text-primary">{profile.age ? `${profile.age} years` : 'Not set'}</span>
+                  <span className="text-text-muted text-sm">年龄</span>
+                  <span className="font-medium text-text-primary">{profile.age ? `${profile.age} 岁` : '未设置'}</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-text-muted text-sm">Height</span>
+                  <span className="text-text-muted text-sm">身高</span>
                   <span className="font-medium text-text-primary">{profile.height} cm</span>
                 </div>
                 <div className="border-t border-white/5 pt-3 mt-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-text-muted text-sm">Starting Weight</span>
+                    <span className="text-text-muted text-sm">初始体重</span>
                     <span className="font-medium text-text-primary">{profile.startingWeight} kg</span>
                   </div>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="text-text-muted text-sm">Goal Weight</span>
-                  <span className="font-medium text-accent-primary">{profile.goalWeight || 'Not set'} kg</span>
+                  <span className="text-text-muted text-sm">目标体重</span>
+                  <span className="font-medium text-accent-primary">{profile.goalWeight ? `${profile.goalWeight} kg` : '未设置'}</span>
                 </div>
               </div>
             ) : (
               <div className="bg-bg-secondary rounded-xl p-4 border border-white/5 space-y-4">
                 {/* Name */}
                 <div>
-                  <label className="text-text-muted text-xs uppercase tracking-wider block mb-1">Name</label>
+                  <label className="text-text-muted text-xs uppercase tracking-wider block mb-1">昵称</label>
                   <input
                     type="text"
                     value={editedProfile.name}
@@ -393,19 +395,23 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
 
                 {/* Gender */}
                 <div>
-                  <label className="text-text-muted text-xs uppercase tracking-wider block mb-1">Gender</label>
+                  <label className="text-text-muted text-xs uppercase tracking-wider block mb-1">性别</label>
                   <div className="flex gap-2">
-                    {(['male', 'female', 'other'] as Gender[]).map((g) => (
+                    {([
+                      { value: 'male', label: '男' },
+                      { value: 'female', label: '女' },
+                      { value: 'other', label: '其他' }
+                    ] as { value: Gender; label: string }[]).map((g) => (
                       <button
-                        key={g}
-                        onClick={() => setEditedProfile({ ...editedProfile, gender: g })}
+                        key={g.value}
+                        onClick={() => setEditedProfile({ ...editedProfile, gender: g.value })}
                         className={`flex-1 py-2 rounded-lg text-sm font-medium transition-all ${
-                          editedProfile.gender === g
+                          editedProfile.gender === g.value
                             ? 'bg-accent-primary text-white'
                             : 'bg-bg-tertiary text-text-muted hover:text-text-primary'
                         }`}
                       >
-                        {g.charAt(0).toUpperCase() + g.slice(1)}
+                        {g.label}
                       </button>
                     ))}
                   </div>
@@ -413,19 +419,19 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
 
                 {/* Age */}
                 <div>
-                  <label className="text-text-muted text-xs uppercase tracking-wider block mb-1">Age</label>
+                  <label className="text-text-muted text-xs uppercase tracking-wider block mb-1">年龄</label>
                   <input
                     type="number"
                     value={editedProfile.age || ''}
                     onChange={(e) => setEditedProfile({ ...editedProfile, age: parseInt(e.target.value) || undefined })}
-                    placeholder="Your age"
+                    placeholder="填写年龄"
                     className="w-full bg-bg-tertiary rounded-lg px-3 py-2 text-text-primary border border-white/10 focus:border-accent-primary focus:outline-none"
                   />
                 </div>
 
                 {/* Height */}
                 <div>
-                  <label className="text-text-muted text-xs uppercase tracking-wider block mb-1">Height (cm)</label>
+                  <label className="text-text-muted text-xs uppercase tracking-wider block mb-1">身高 (cm)</label>
                   <input
                     type="number"
                     value={editedProfile.height}
@@ -437,7 +443,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                 <div className="border-t border-white/5 pt-4">
                   {/* Starting Weight */}
                   <div className="mb-4">
-                    <label className="text-text-muted text-xs uppercase tracking-wider block mb-1">Starting Weight (kg)</label>
+                    <label className="text-text-muted text-xs uppercase tracking-wider block mb-1">初始体重 (kg)</label>
                     <input
                       type="number"
                       step="0.1"
@@ -449,13 +455,13 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
 
                   {/* Goal Weight */}
                   <div>
-                    <label className="text-text-muted text-xs uppercase tracking-wider block mb-1">Goal Weight (kg)</label>
+                    <label className="text-text-muted text-xs uppercase tracking-wider block mb-1">目标体重 (kg)</label>
                     <input
                       type="number"
                       step="0.1"
                       value={editedProfile.goalWeight || ''}
                       onChange={(e) => setEditedProfile({ ...editedProfile, goalWeight: parseFloat(e.target.value) || undefined })}
-                      placeholder="Your goal"
+                      placeholder="填写目标体重"
                       className="w-full bg-bg-tertiary rounded-lg px-3 py-2 text-text-primary border border-white/10 focus:border-accent-primary focus:outline-none"
                     />
                   </div>
@@ -469,14 +475,14 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Target size={18} className="text-accent-secondary" />
-                <h3 className="font-display font-semibold text-text-primary">Nutrition Phases</h3>
+                <h3 className="font-display font-semibold text-text-primary">营养与训练阶段</h3>
               </div>
               <button
                 onClick={handleResetPhases}
                 className="flex items-center gap-1 text-xs text-text-muted hover:text-accent-primary transition-colors"
               >
                 <RotateCcw size={12} />
-                Reset
+                重置
               </button>
             </div>
 
@@ -485,7 +491,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                 editingPhaseId === phase.id && editedPhase ? (
                   <div key={phase.id} className="bg-bg-secondary rounded-xl p-4 border border-accent-primary/30 space-y-3">
                     <div className="flex items-center justify-between">
-                      <span className="text-text-primary font-medium">Edit Phase</span>
+                      <span className="text-text-primary font-medium">编辑阶段</span>
                       <div className="flex gap-2">
                         <button
                           onClick={handleCancelPhaseEdit}
@@ -506,13 +512,13 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                       type="text"
                       value={editedPhase.name}
                       onChange={(e) => setEditedPhase({ ...editedPhase, name: e.target.value })}
-                      placeholder="Phase name"
+                      placeholder="阶段名称"
                       className="w-full bg-bg-tertiary rounded-lg px-3 py-2 text-text-primary border border-white/10 focus:border-accent-primary focus:outline-none"
                     />
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="text-text-muted text-xs block mb-1">Start Date</label>
+                        <label className="text-text-muted text-xs block mb-1">开始日期</label>
                         <input
                           type="date"
                           value={editedPhase.startDate}
@@ -521,7 +527,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                         />
                       </div>
                       <div>
-                        <label className="text-text-muted text-xs block mb-1">End Date</label>
+                        <label className="text-text-muted text-xs block mb-1">结束日期</label>
                         <input
                           type="date"
                           value={editedPhase.endDate}
@@ -533,7 +539,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
 
                     <div className="grid grid-cols-2 gap-3">
                       <div>
-                        <label className="text-text-muted text-xs block mb-1">Calories</label>
+                        <label className="text-text-muted text-xs block mb-1">每日热量 (千卡)</label>
                         <input
                           type="number"
                           value={editedPhase.calories}
@@ -542,7 +548,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                         />
                       </div>
                       <div>
-                        <label className="text-text-muted text-xs block mb-1">Protein (g)</label>
+                        <label className="text-text-muted text-xs block mb-1">蛋白质 (g)</label>
                         <input
                           type="number"
                           value={editedPhase.protein}
@@ -556,7 +562,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                       type="text"
                       value={editedPhase.description}
                       onChange={(e) => setEditedPhase({ ...editedPhase, description: e.target.value })}
-                      placeholder="Description (optional)"
+                      placeholder="阶段说明（可选）"
                       className="w-full bg-bg-tertiary rounded-lg px-3 py-2 text-text-primary border border-white/10 focus:border-accent-primary focus:outline-none text-sm"
                     />
                   </div>
@@ -569,10 +575,10 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                       <div className="flex-1">
                         <p className="font-medium text-text-primary">{phase.name}</p>
                         <p className="text-text-muted text-xs">
-                          {phase.calories} kcal · {phase.protein}g protein
+                          {phase.calories} 千卡 · {phase.protein}g 蛋白质
                         </p>
                         <p className="text-text-muted text-xs mt-1">
-                          {new Date(phase.startDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })} - {new Date(phase.endDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                          {new Date(phase.startDate).toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' })} - {new Date(phase.endDate).toLocaleDateString('zh-CN', { month: 'short', day: 'numeric', year: 'numeric' })}
                         </p>
                       </div>
                       <div className="flex items-center gap-1">
@@ -600,7 +606,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
               {isAddingPhase && editedPhase ? (
                 <div className="bg-bg-secondary rounded-xl p-4 border border-accent-primary/30 space-y-3">
                   <div className="flex items-center justify-between">
-                    <span className="text-text-primary font-medium">New Phase</span>
+                    <span className="text-text-primary font-medium">新建阶段</span>
                     <div className="flex gap-2">
                       <button
                         onClick={handleCancelNewPhase}
@@ -621,13 +627,13 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                     type="text"
                     value={editedPhase.name}
                     onChange={(e) => setEditedPhase({ ...editedPhase, name: e.target.value })}
-                    placeholder="Phase name"
+                    placeholder="阶段名称"
                     className="w-full bg-bg-tertiary rounded-lg px-3 py-2 text-text-primary border border-white/10 focus:border-accent-primary focus:outline-none"
                   />
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-text-muted text-xs block mb-1">Start Date</label>
+                      <label className="text-text-muted text-xs block mb-1">开始日期</label>
                       <input
                         type="date"
                         value={editedPhase.startDate}
@@ -636,7 +642,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                       />
                     </div>
                     <div>
-                      <label className="text-text-muted text-xs block mb-1">End Date</label>
+                      <label className="text-text-muted text-xs block mb-1">结束日期</label>
                       <input
                         type="date"
                         value={editedPhase.endDate}
@@ -648,7 +654,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
 
                   <div className="grid grid-cols-2 gap-3">
                     <div>
-                      <label className="text-text-muted text-xs block mb-1">Calories</label>
+                      <label className="text-text-muted text-xs block mb-1">每日热量 (千卡)</label>
                       <input
                         type="number"
                         value={editedPhase.calories}
@@ -657,7 +663,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                       />
                     </div>
                     <div>
-                      <label className="text-text-muted text-xs block mb-1">Protein (g)</label>
+                      <label className="text-text-muted text-xs block mb-1">蛋白质 (g)</label>
                       <input
                         type="number"
                         value={editedPhase.protein}
@@ -671,7 +677,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                     type="text"
                     value={editedPhase.description}
                     onChange={(e) => setEditedPhase({ ...editedPhase, description: e.target.value })}
-                    placeholder="Description (optional)"
+                    placeholder="阶段说明（可选）"
                     className="w-full bg-bg-tertiary rounded-lg px-3 py-2 text-text-primary border border-white/10 focus:border-accent-primary focus:outline-none text-sm"
                   />
                 </div>
@@ -681,7 +687,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                   className="w-full py-3 rounded-xl border-2 border-dashed border-white/10 text-text-muted hover:border-white/20 hover:text-text-primary transition-colors flex items-center justify-center gap-2"
                 >
                   <Plus size={18} />
-                  <span className="text-sm">Add Phase</span>
+                  <span className="text-sm">添加阶段</span>
                 </button>
               )}
             </div>
@@ -692,7 +698,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Clock size={18} className="text-accent-secondary" />
-                <h3 className="font-display font-semibold text-text-primary">Fasting Window</h3>
+                <h3 className="font-display font-semibold text-text-primary">轻断食进食窗口</h3>
               </div>
               {hasCustomTimes && (
                 <button
@@ -700,14 +706,14 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                   className="flex items-center gap-1 text-xs text-text-muted hover:text-accent-primary transition-colors"
                 >
                   <RotateCcw size={12} />
-                  Reset
+                  重置
                 </button>
               )}
             </div>
 
             <div className="bg-bg-secondary rounded-xl p-4 border border-white/5">
               <p className="text-text-muted text-sm mb-3">
-                Adjust your 16:8 eating window. Meal times will shift with the window.
+                调整你的 16:8 进食窗口，餐点提醒时间会随之联动调整。
               </p>
 
               <div className="flex items-center justify-between">
@@ -723,7 +729,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                   <p className="font-display text-2xl font-bold text-accent-primary">
                     {formatHour(ifWindowStart)} - {formatHour(ifWindowEnd)}
                   </p>
-                  <p className="text-text-muted text-xs">Eating window</p>
+                  <p className="text-text-muted text-xs">进食窗口</p>
                 </div>
 
                 <button
@@ -741,7 +747,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <Edit2 size={18} className="text-accent-primary" />
-              <h3 className="font-display font-semibold text-text-primary">Meal Times</h3>
+              <h3 className="font-display font-semibold text-text-primary">餐点时间</h3>
             </div>
 
             <div className="space-y-2">
@@ -781,7 +787,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <Bell size={18} className="text-accent-primary" />
-              <h3 className="font-display font-semibold text-text-primary">Meal Reminders</h3>
+              <h3 className="font-display font-semibold text-text-primary">用餐提醒</h3>
             </div>
 
             {/* PWA Install Guide */}
@@ -790,12 +796,12 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                 <div className="flex items-start gap-3">
                   <Download size={20} className="text-accent-primary flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-medium text-text-primary text-sm">Install App for Best Experience</p>
+                    <p className="font-medium text-text-primary text-sm">安装到桌面获得最佳体验</p>
                     <p className="text-text-muted text-xs mt-1">
                       {isIOS ? (
-                        <>Tap <span className="text-accent-primary">Share</span> then <span className="text-accent-primary">"Add to Home Screen"</span> for reliable notifications.</>
+                        <>点击浏览器底部的 <span className="text-accent-primary">分享</span> 按钮，选择 <span className="text-accent-primary">「添加到主屏幕」</span> 即可像原生 App 一样使用。</>
                       ) : (
-                        <>Tap the menu and select <span className="text-accent-primary">"Install"</span> or <span className="text-accent-primary">"Add to Home Screen"</span> for reliable notifications.</>
+                        <>点击浏览器右上角菜单，选择 <span className="text-accent-primary">「安装应用」</span> 或 <span className="text-accent-primary">「添加到主屏幕」</span> 即可离线使用。</>
                       )}
                     </p>
                   </div>
@@ -809,9 +815,9 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                 <div className="flex items-start gap-3">
                   <Smartphone size={20} className="text-accent-success flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-medium text-text-primary text-sm">Notifications Active</p>
+                    <p className="font-medium text-text-primary text-sm">提醒已激活</p>
                     <p className="text-text-muted text-xs mt-1">
-                      You'll receive notifications at your scheduled meal times, even when the app is in the background.
+                      即使应用在后台，到餐点时间也会向你发送通知提醒。
                     </p>
                   </div>
                 </div>
@@ -823,9 +829,9 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                 <div className="flex items-start gap-3">
                   <AlertCircle size={20} className="text-accent-warning flex-shrink-0 mt-0.5" />
                   <div>
-                    <p className="font-medium text-text-primary text-sm">Limited Notifications</p>
+                    <p className="font-medium text-text-primary text-sm">后台提醒受限</p>
                     <p className="text-text-muted text-xs mt-1">
-                      Notifications only work when the app is open. Install the app for background notifications.
+                      当前仅在打开网页时可收到提醒，安装到主屏幕后可获得更稳定的通知。
                     </p>
                   </div>
                 </div>
@@ -838,18 +844,18 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                 onClick={sendTestNotification}
                 className="w-full bg-bg-secondary rounded-xl p-3 border border-white/5 text-center hover:border-accent-primary/50 transition-all"
               >
-                <span className="text-accent-primary font-medium text-sm">Send Test Notification</span>
+                <span className="text-accent-primary font-medium text-sm">发送测试通知</span>
               </button>
             )}
 
             {!isSupported ? (
               <p className="text-text-muted text-sm">
-                Notifications are not supported in this browser.
+                当前浏览器不支持通知功能。
               </p>
             ) : permission === 'denied' ? (
               <div className="bg-accent-warning/10 border border-accent-warning/30 rounded-xl p-4">
                 <p className="text-accent-warning text-sm">
-                  Notifications are blocked. Please enable them in your browser settings.
+                  通知权限已被拒绝，请在浏览器设置中允许本站发送通知。
                 </p>
               </div>
             ) : (
@@ -872,10 +878,10 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                       )}
                       <div className="text-left">
                         <p className="font-medium text-text-primary">
-                          {isEnabled ? 'Reminders Enabled' : 'Reminders Disabled'}
+                          {isEnabled ? '用餐提醒已开启' : '用餐提醒已关闭'}
                         </p>
                         <p className="text-text-muted text-sm">
-                          {isEnabled ? 'You\'ll be notified at meal times' : 'Turn on to get meal reminders'}
+                          {isEnabled ? '将在设定餐点时间收到提醒' : '开启后可接收餐点时间提醒'}
                         </p>
                       </div>
                     </div>
@@ -897,7 +903,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                 {isEnabled && (
                   <div className="space-y-2 animate-fade-in">
                     <p className="text-text-muted text-xs uppercase tracking-wider px-1">
-                      Notify me for
+                      需要提醒的餐点
                     </p>
                     {mealTimes.map((meal) => (
                       <button
@@ -936,12 +942,12 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
           <div className="space-y-4">
             <div className="flex items-center gap-2">
               <Download size={18} className="text-accent-success" />
-              <h3 className="font-display font-semibold text-text-primary">Data Backup</h3>
+              <h3 className="font-display font-semibold text-text-primary">数据备份与恢复</h3>
             </div>
 
             <div className="bg-bg-secondary rounded-xl p-4 border border-white/5 space-y-3">
               <p className="text-text-muted text-sm">
-                Export your data to a file for backup, or import from a previous backup.
+                将所有训练与身体数据导出为 JSON 文件备份，或从已有备份文件恢复。
               </p>
 
               <div className="grid grid-cols-2 gap-3">
@@ -950,7 +956,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                   className="flex items-center justify-center gap-2 py-3 rounded-lg bg-accent-success/20 text-accent-success hover:bg-accent-success/30 transition-colors"
                 >
                   <Download size={18} />
-                  <span className="font-medium text-sm">Export</span>
+                  <span className="font-medium text-sm">导出数据</span>
                 </button>
 
                 <button
@@ -958,7 +964,7 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                   className="flex items-center justify-center gap-2 py-3 rounded-lg bg-accent-primary/20 text-accent-primary hover:bg-accent-primary/30 transition-colors"
                 >
                   <Upload size={18} />
-                  <span className="font-medium text-sm">Import</span>
+                  <span className="font-medium text-sm">导入数据</span>
                 </button>
               </div>
 
@@ -972,13 +978,13 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
 
               {importStatus === 'success' && (
                 <div className="bg-accent-success/10 border border-accent-success/30 rounded-lg p-3 text-center">
-                  <p className="text-accent-success text-sm font-medium">Data imported successfully!</p>
+                  <p className="text-accent-success text-sm font-medium">数据导入成功！</p>
                 </div>
               )}
 
               {importStatus === 'error' && (
                 <div className="bg-accent-danger/10 border border-accent-danger/30 rounded-lg p-3 text-center">
-                  <p className="text-accent-danger text-sm font-medium">Invalid backup file</p>
+                  <p className="text-accent-danger text-sm font-medium">备份文件格式无效</p>
                 </div>
               )}
             </div>
@@ -988,12 +994,12 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
           <div className="pt-4 border-t border-white/5">
             <div className="flex items-center gap-2 mb-2">
               <Clock size={18} className="text-text-muted" />
-              <h3 className="font-display font-semibold text-text-primary">About</h3>
+              <h3 className="font-display font-semibold text-text-primary">关于应用</h3>
             </div>
             <div className="bg-bg-secondary rounded-xl p-4 border border-white/5">
-              <p className="text-text-primary font-medium">Ballast</p>
+              <p className="text-text-primary font-medium">Ballast 健身记录</p>
               <p className="text-text-muted text-sm">
-                by{' '}
+                由{' '}
                 <a
                   href="https://studionope.nl"
                   target="_blank"
@@ -1002,10 +1008,10 @@ export default function SettingsDrawer({ isOpen, onClose, profile, onUpdateProfi
                 >
                   Studio N.O.P.E.
                 </a>
-                {' · Summer 2026'}
+                {' 打造 · 2026'}
               </p>
               <p className="text-text-muted text-xs mt-2">
-                Track your fitness journey with weight, measurements, PRs, and skills.
+                纯本地离线存储，轻松记录体重、围度、力量 PR、日常训练与街头健身技能。
               </p>
             </div>
           </div>

@@ -177,7 +177,7 @@ export default function WorkoutTracker({ workouts, workoutStreak, onUpdateWorkou
               <span>{PPL_CATEGORY_LABELS[category]}</span>
               {count > 0 && (
                 <span className={`text-xs ${isSelected ? 'text-white/70' : 'text-text-muted'}`}>
-                  {count} logged
+                  已练 {count} 次
                 </span>
               )}
             </button>
@@ -196,7 +196,7 @@ export default function WorkoutTracker({ workouts, workoutStreak, onUpdateWorkou
           }`}
         >
           <Dumbbell size={18} />
-          Weighted
+          负重训练
         </button>
         <button
           onClick={() => setSelectedTemplateType('bodyweight')}
@@ -207,7 +207,7 @@ export default function WorkoutTracker({ workouts, workoutStreak, onUpdateWorkou
           }`}
         >
           <User size={18} />
-          Bodyweight
+          自重训练
         </button>
       </div>
 
@@ -221,7 +221,7 @@ export default function WorkoutTracker({ workouts, workoutStreak, onUpdateWorkou
               : 'bg-bg-tertiary text-text-muted border border-white/10 hover:bg-bg-secondary'
           }`}
         >
-          New Workout
+          开始训练
         </button>
         <button
           onClick={() => setViewMode('history')}
@@ -232,7 +232,7 @@ export default function WorkoutTracker({ workouts, workoutStreak, onUpdateWorkou
           }`}
         >
           <History size={16} />
-          History
+          训练记录
         </button>
       </div>
 

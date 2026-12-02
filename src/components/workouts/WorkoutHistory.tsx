@@ -2,7 +2,7 @@ import { useState, useMemo } from 'react';
 import { Trash2, TrendingUp, ChevronDown, ChevronUp, Calendar } from 'lucide-react';
 import { LineChart, Line, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
 import { WorkoutLog, WorkoutCategory } from '../../types';
-import { PPL_CATEGORY_COLORS } from '../../constants';
+import { PPL_CATEGORY_COLORS, PPL_CATEGORY_LABELS } from '../../constants';
 
 interface WorkoutHistoryProps {
   category: WorkoutCategory;
@@ -28,12 +28,12 @@ const CustomTooltip = ({ active, payload }: any) => {
 // Format date for display
 const formatDate = (dateStr: string) => {
   const date = new Date(dateStr);
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  return date.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' });
 };
 
 const formatFullDate = (dateStr: string) => {
   const date = new Date(dateStr);
-  return date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+  return date.toLocaleDateString('zh-CN', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
 };
 
 export default function WorkoutHistory({ category, logs, onDeleteLog }: WorkoutHistoryProps) {
@@ -100,9 +100,9 @@ export default function WorkoutHistory({ category, logs, onDeleteLog }: WorkoutH
     return (
       <div className="card p-8 text-center">
         <Calendar size={48} className="mx-auto text-text-muted mb-4" />
-        <h3 className="font-display font-semibold text-text-primary mb-2">No Workouts Yet</h3>
+        <h3 className="font-display font-semibold text-text-primary mb-2">暂无训练记录</h3>
         <p className="text-text-muted text-sm">
-          Complete a {category} workout to see your history here.
+          完成一次{PPL_CATEGORY_LABELS[category]}训练后即可在此查看历史记录。
         </p>
       </div>
     );
@@ -114,11 +114,11 @@ export default function WorkoutHistory({ category, logs, onDeleteLog }: WorkoutH
       <div className="grid grid-cols-2 gap-3">
         <div className="card p-4 text-center">
           <p className="stat-value" style={{ color: categoryColor }}>{totalWorkouts}</p>
-          <p className="stat-label">Workouts</p>
+          <p className="stat-label">训练次数</p>
         </div>
         <div className="card p-4 text-center">
           <p className="stat-value" style={{ color: categoryColor }}>{totalSets}</p>
-          <p className="stat-label">Total Sets</p>
+          <p className="stat-label">累计组数</p>
         </div>
       </div>
 
@@ -126,7 +126,7 @@ export default function WorkoutHistory({ category, logs, onDeleteLog }: WorkoutH
       <div className="card p-4">
         <div className="flex items-center gap-2 mb-3">
           <TrendingUp size={18} className="text-accent-primary" />
-          <h3 className="font-display font-semibold text-text-primary">Progress Chart</h3>
+          <h3 className="font-display font-semibold text-text-primary">进步曲线</h3>
         </div>
 
         {/* Exercise pills */}
@@ -182,18 +182,18 @@ export default function WorkoutHistory({ category, logs, onDeleteLog }: WorkoutH
           </div>
         ) : selectedExercise ? (
           <p className="text-center text-text-muted text-sm py-8">
-            Need at least 2 workouts to show progress chart.
+            至少需要 2 次训练记录才能生成进步曲线。
           </p>
         ) : (
           <p className="text-center text-text-muted text-sm py-8">
-            Select an exercise to see your progress over time.
+            选择一个动作，查看随时间的重量进步趋势。
           </p>
         )}
       </div>
 
       {/* Workout logs list */}
       <div className="space-y-3">
-        <h3 className="font-display font-semibold text-text-primary">Past Workouts</h3>
+        <h3 className="font-display font-semibold text-text-primary">历史训练</h3>
 
         {categoryLogs.map(log => {
           const isExpanded = expandedLog === log.id;
@@ -211,14 +211,14 @@ export default function WorkoutHistory({ category, logs, onDeleteLog }: WorkoutH
                     {formatFullDate(log.date)}
                   </p>
                   <p className="text-sm text-text-muted">
-                    {log.exercises.length} exercises · {totalLogSets} sets
+                    {log.exercises.length} 个动作 · {totalLogSets} 组
                   </p>
                 </div>
                 <div className="flex items-center gap-3">
                   <button
                     onClick={(e) => {
                       e.stopPropagation();
-                      if (confirm('Delete this workout?')) {
+                      if (confirm('确定删除这条训练记录吗？')) {
                         onDeleteLog(log.id);
                       }
                     }}
@@ -250,7 +250,7 @@ export default function WorkoutHistory({ category, logs, onDeleteLog }: WorkoutH
                               key={set.setNumber}
                               className="px-2 py-1 bg-bg-secondary rounded text-xs text-text-muted"
                             >
-                              {set.reps} reps{set.weight ? ` @ ${set.weight}kg` : ''}
+                              {set.reps} 次{set.weight ? ` @ ${set.weight}kg` : ''}
                             </span>
                           ))}
                         </div>
@@ -260,7 +260,7 @@ export default function WorkoutHistory({ category, logs, onDeleteLog }: WorkoutH
 
                   {log.notes && (
                     <div className="bg-bg-tertiary rounded-lg p-3">
-                      <p className="text-xs text-text-muted mb-1">Notes</p>
+                      <p className="text-xs text-text-muted mb-1">训练笔记</p>
                       <p className="text-sm text-text-primary">{log.notes}</p>
                     </div>
                   )}

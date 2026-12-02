@@ -10,11 +10,11 @@ interface MeasurementsTrackerProps {
 }
 
 const MEASUREMENT_FIELDS = [
-  { key: 'waist', label: 'Waist', color: '#5b6cf7' },
-  { key: 'chest', label: 'Chest', color: '#0070f3' },
-  { key: 'arms', label: 'Arms', color: '#00a67e' },
-  { key: 'legs', label: 'Legs', color: '#f5a623' },
-  { key: 'shoulders', label: 'Shoulders', color: '#7c3aed' },
+  { key: 'waist', label: '腰围', color: '#5b6cf7' },
+  { key: 'chest', label: '胸围', color: '#0070f3' },
+  { key: 'arms', label: '臂围', color: '#00a67e' },
+  { key: 'legs', label: '腿围', color: '#f5a623' },
+  { key: 'shoulders', label: '肩宽', color: '#7c3aed' },
 ] as const;
 
 type MeasurementKey = typeof MEASUREMENT_FIELDS[number]['key'];
@@ -134,7 +134,7 @@ export default function MeasurementsTracker({
       {chartData.length > 1 && (
         <div className="card">
           <h3 className="font-display text-sm font-semibold text-text-secondary uppercase tracking-wider mb-4">
-            Measurement Trends
+            围度变化趋势
           </h3>
           <div className="h-56">
             <ResponsiveContainer width="100%" height="100%">
@@ -178,10 +178,10 @@ export default function MeasurementsTracker({
       {/* Add Form */}
       {showForm ? (
         <div className="card space-y-4 animate-scale-in">
-          <h3 className="font-display font-semibold">Log Measurements</h3>
+          <h3 className="font-display font-semibold">记录身体围度</h3>
           
           <div>
-            <label className="text-text-muted text-xs mb-1 block">Date</label>
+            <label className="text-text-muted text-xs mb-1 block">日期</label>
             <input
               type="date"
               value={newDate}
@@ -208,10 +208,10 @@ export default function MeasurementsTracker({
 
           <div className="flex gap-3">
             <button onClick={handleAdd} className="btn-primary flex-1">
-              Save
+              保存
             </button>
             <button onClick={() => setShowForm(false)} className="btn-secondary flex-1">
-              Cancel
+              取消
             </button>
           </div>
         </div>
@@ -221,20 +221,20 @@ export default function MeasurementsTracker({
           className="btn-primary w-full flex items-center justify-center gap-2"
         >
           <Plus size={20} />
-          Log Measurements
+          记录身体围度
         </button>
       )}
 
       {/* History */}
       <div className="space-y-3">
         <h3 className="font-display text-sm font-semibold text-text-secondary uppercase tracking-wider">
-          History
+          历史记录
         </h3>
         
         {sortedMeasurements.length === 0 ? (
           <div className="card text-center py-8">
-            <p className="text-text-muted">No measurements yet</p>
-            <p className="text-text-muted text-sm mt-1">Start tracking to see your progress!</p>
+            <p className="text-text-muted">暂无围度记录</p>
+            <p className="text-text-muted text-sm mt-1">开始记录围度，直观追踪形体变化！</p>
           </div>
         ) : (
           <div className="space-y-2">

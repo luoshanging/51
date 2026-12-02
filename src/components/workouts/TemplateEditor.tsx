@@ -23,7 +23,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
   const handleAddExercise = () => {
     const newExercise: TemplateExercise = {
       id: generateId(),
-      name: 'New Exercise',
+      name: '新动作',
       type: 'weighted',
       defaultSets: 3,
       defaultReps: 10,
@@ -92,9 +92,9 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
         >
           <div>
             <h2 className="font-display text-lg font-bold text-white">
-              Edit {PPL_CATEGORY_LABELS[template.category]} Template
+              编辑{PPL_CATEGORY_LABELS[template.category]}模板
             </h2>
-            <p className="text-sm text-white/70">{exercises.length} exercises</p>
+            <p className="text-sm text-white/70">共 {exercises.length} 个动作</p>
           </div>
           <button
             onClick={onClose}
@@ -113,7 +113,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <FileText size={16} className="text-text-muted" />
-                    <span className="text-sm text-text-muted">Template Notes</span>
+                    <span className="text-sm text-text-muted">模板备注</span>
                   </div>
                   <button
                     onClick={() => {
@@ -128,7 +128,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
                 <textarea
                   value={notes}
                   onChange={(e) => setNotes(e.target.value)}
-                  placeholder="Add notes about this template (e.g., warm-up routine, focus areas, tips...)"
+                  placeholder="填写该训练模板的备注（例如：热身流程、重点肌群、动作要领等）"
                   className="w-full h-24 resize-none"
                 />
               </div>
@@ -138,7 +138,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
                 className="w-full text-left text-sm text-text-muted hover:text-text-primary transition-colors flex items-center gap-2"
               >
                 <FileText size={16} />
-                + Add template notes
+                + 添加模板备注
               </button>
             )}
           </div>
@@ -156,7 +156,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
                   <div className="space-y-4">
                     {/* Name */}
                     <div>
-                      <label className="text-xs text-text-muted mb-1 block">Exercise Name</label>
+                      <label className="text-xs text-text-muted mb-1 block">动作名称</label>
                       <input
                         type="text"
                         value={exercise.name}
@@ -168,7 +168,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
 
                     {/* Type toggle */}
                     <div>
-                      <label className="text-xs text-text-muted mb-1 block">Type</label>
+                      <label className="text-xs text-text-muted mb-1 block">类型</label>
                       <div className="flex gap-2">
                         <button
                           onClick={() => handleUpdateExercise(exercise.id, { type: 'weighted' })}
@@ -179,7 +179,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
                           }`}
                         >
                           <Dumbbell size={16} />
-                          Weighted
+                          负重
                         </button>
                         <button
                           onClick={() => handleUpdateExercise(exercise.id, { type: 'bodyweight', defaultWeight: undefined })}
@@ -190,7 +190,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
                           }`}
                         >
                           <User size={16} />
-                          Bodyweight
+                          自重
                         </button>
                       </div>
                     </div>
@@ -198,7 +198,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
                     {/* Sets and Reps */}
                     <div className="grid grid-cols-3 gap-3">
                       <div>
-                        <label className="text-xs text-text-muted mb-1 block">Sets</label>
+                        <label className="text-xs text-text-muted mb-1 block">组数</label>
                         <input
                           type="number"
                           inputMode="numeric"
@@ -210,7 +210,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
                         />
                       </div>
                       <div>
-                        <label className="text-xs text-text-muted mb-1 block">Reps</label>
+                        <label className="text-xs text-text-muted mb-1 block">次数</label>
                         <input
                           type="number"
                           inputMode="numeric"
@@ -223,7 +223,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
                       </div>
                       {exercise.type === 'weighted' && (
                         <div>
-                          <label className="text-xs text-text-muted mb-1 block">Weight (kg)</label>
+                          <label className="text-xs text-text-muted mb-1 block">重量 (kg)</label>
                           <input
                             type="number"
                             inputMode="decimal"
@@ -242,7 +242,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
                       onClick={() => setEditingExercise(null)}
                       className="w-full py-2 rounded-lg bg-accent-primary/20 text-accent-primary hover:bg-accent-primary/30 transition-colors"
                     >
-                      Done
+                      完成
                     </button>
                   </div>
                 ) : (
@@ -280,7 +280,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
                     >
                       <p className="font-medium text-text-primary">{exercise.name}</p>
                       <p className="text-xs text-text-muted">
-                        {exercise.defaultSets} sets × {exercise.defaultReps} reps
+                        {exercise.defaultSets} 组 × {exercise.defaultReps} 次
                         {exercise.type === 'weighted' && exercise.defaultWeight ? ` @ ${exercise.defaultWeight}kg` : ''}
                       </p>
                     </button>
@@ -304,7 +304,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
             className="w-full py-3 rounded-xl border-2 border-dashed border-white/10 text-text-muted hover:border-accent-primary/50 hover:text-accent-primary transition-all flex items-center justify-center gap-2"
           >
             <Plus size={20} />
-            Add Exercise
+            添加动作
           </button>
 
           {/* Save button */}
@@ -314,7 +314,7 @@ export default function TemplateEditor({ template, onSave, onClose }: TemplateEd
             style={{ backgroundColor: categoryColor }}
           >
             <Save size={18} />
-            Save Template
+            保存模板
           </button>
         </div>
       </div>

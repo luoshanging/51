@@ -14,12 +14,12 @@ interface NavigationProps {
 }
 
 const tabs: { id: TabName; label: string; icon: typeof LayoutDashboard }[] = [
-  { id: 'dashboard', label: 'Home', icon: LayoutDashboard },
-  { id: 'weight', label: 'Weight', icon: Scale },
-  { id: 'measurements', label: 'Measure', icon: Ruler },
-  { id: 'workouts', label: 'Workout', icon: ClipboardList },
-  { id: 'strength', label: 'PRs', icon: Dumbbell },
-  { id: 'skills', label: 'Skills', icon: Trophy },
+  { id: 'dashboard', label: '首页', icon: LayoutDashboard },
+  { id: 'weight', label: '体重', icon: Scale },
+  { id: 'measurements', label: '围度', icon: Ruler },
+  { id: 'workouts', label: '训练', icon: ClipboardList },
+  { id: 'strength', label: '力量', icon: Dumbbell },
+  { id: 'skills', label: '技能', icon: Trophy },
 ];
 
 export default function Navigation({ activeTab, onTabChange }: NavigationProps) {

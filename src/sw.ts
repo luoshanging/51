@@ -21,11 +21,11 @@ interface NotificationSettings {
 
 // Default meal info
 const DEFAULT_MEALS = [
-  { id: 'shake', label: 'Shake', description: 'Protein + fats' },
-  { id: 'snack', label: 'Eggs + snack', description: 'Protein + fats' },
-  { id: 'dinner', label: 'Dinner', description: 'With family' },
-  { id: 'optional', label: 'Optional snack', description: 'Buffer calories' },
-  { id: 'fast', label: 'Fast begins', description: 'No more food' },
+  { id: 'shake', label: '蛋白奶昔', description: '蛋白质 + 优质脂肪' },
+  { id: 'snack', label: '鸡蛋 + 加餐', description: '蛋白质 + 优质脂肪' },
+  { id: 'dinner', label: '晚餐', description: '正餐营养' },
+  { id: 'optional', label: '可选加餐', description: '补充热量缺口' },
+  { id: 'fast', label: '开始断食', description: '今日进食结束' },
 ];
 
 const DEFAULT_OFFSETS = [
@@ -109,8 +109,8 @@ async function checkAndNotify() {
 
       await self.registration.showNotification(`${meal.time} - ${meal.label}`, {
         body: meal.description,
-        icon: '/favicon.svg',
-        badge: '/favicon.svg',
+        icon: './favicon.svg',
+        badge: './favicon.svg',
         tag: `meal-${meal.id}`,
         requireInteraction: true,
       } as NotificationOptions);
@@ -210,7 +210,7 @@ self.addEventListener('notificationclick', (event) => {
           return client.focus();
         }
       }
-      return self.clients.openWindow('/');
+      return self.clients.openWindow('./');
     })
   );
 });

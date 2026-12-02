@@ -150,12 +150,12 @@ export default function WeightTracker({
       {/* Stats Header */}
       <div className="grid grid-cols-3 gap-3">
         <div className="card text-center">
-          <p className="text-text-muted text-xs mb-1">Current</p>
+          <p className="text-text-muted text-xs mb-1">当前体重</p>
           <p className="font-display text-2xl font-bold">{latestWeight}</p>
           <p className="text-text-muted text-xs">kg</p>
         </div>
         <div className="card text-center">
-          <p className="text-text-muted text-xs mb-1">Change</p>
+          <p className="text-text-muted text-xs mb-1">累计变化</p>
           <p className={`font-display text-2xl font-bold ${
             totalChange < 0 ? 'text-accent-success' : totalChange > 0 ? 'text-accent-warning' : ''
           }`}>
@@ -164,7 +164,7 @@ export default function WeightTracker({
           <p className="text-text-muted text-xs">kg</p>
         </div>
         <div className="card text-center">
-          <p className="text-text-muted text-xs mb-1">To Goal</p>
+          <p className="text-text-muted text-xs mb-1">距离目标</p>
           <p className={`font-display text-2xl font-bold ${
             goalRemaining && goalRemaining <= 0 ? 'text-accent-success' : ''
           }`}>
@@ -178,7 +178,7 @@ export default function WeightTracker({
       {chartData.length > 1 && (
         <div className="card">
           <h3 className="font-display text-sm font-semibold text-text-secondary uppercase tracking-wider mb-4">
-            Weight Trend
+            体重趋势
           </h3>
           <div className="h-48">
             <ResponsiveContainer width="100%" height="100%">
@@ -226,10 +226,10 @@ export default function WeightTracker({
       {/* Add Weight Form */}
       {showForm ? (
         <div className="card space-y-4 animate-scale-in">
-          <h3 className="font-display font-semibold">Log Weight</h3>
+          <h3 className="font-display font-semibold">记录体重</h3>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-text-muted text-xs mb-1 block">Date</label>
+              <label className="text-text-muted text-xs mb-1 block">日期</label>
               <input
                 type="date"
                 value={newDate}
@@ -238,7 +238,7 @@ export default function WeightTracker({
               />
             </div>
             <div>
-              <label className="text-text-muted text-xs mb-1 block">Weight (kg)</label>
+              <label className="text-text-muted text-xs mb-1 block">体重 (kg)</label>
               <input
                 type="number"
                 step="0.1"
@@ -252,10 +252,10 @@ export default function WeightTracker({
           </div>
           <div className="flex gap-3">
             <button onClick={handleAddWeight} className="btn-primary flex-1">
-              Save
+              保存
             </button>
             <button onClick={() => setShowForm(false)} className="btn-secondary flex-1">
-              Cancel
+              取消
             </button>
           </div>
         </div>
@@ -265,20 +265,20 @@ export default function WeightTracker({
           className="btn-primary w-full flex items-center justify-center gap-2"
         >
           <Plus size={20} />
-          Log Weight
+          记录体重
         </button>
       )}
 
       {/* History */}
       <div className="space-y-3">
         <h3 className="font-display text-sm font-semibold text-text-secondary uppercase tracking-wider">
-          History
+          历史记录
         </h3>
         
         {sortedWeights.length === 0 ? (
           <div className="card text-center py-8">
-            <p className="text-text-muted">No weight entries yet</p>
-            <p className="text-text-muted text-sm mt-1">Start tracking to see your progress!</p>
+            <p className="text-text-muted">暂无体重记录</p>
+            <p className="text-text-muted text-sm mt-1">开始记录体重，查看变化曲线！</p>
           </div>
         ) : (
           <div className="space-y-2">

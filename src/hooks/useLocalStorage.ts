@@ -36,7 +36,7 @@ export function generateId(): string {
 
 export function formatDate(date: string | Date): string {
   const d = new Date(date);
-  return d.toLocaleDateString('en-US', { 
+  return d.toLocaleDateString('zh-CN', { 
     month: 'short', 
     day: 'numeric',
     year: d.getFullYear() !== new Date().getFullYear() ? 'numeric' : undefined

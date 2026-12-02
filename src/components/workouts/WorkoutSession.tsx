@@ -1,7 +1,7 @@
 import { useState, useMemo, useEffect } from 'react';
 import { Save, Clock, Edit3, X, ChevronDown, ChevronUp, Check, Plus, Dumbbell, User } from 'lucide-react';
 import { WorkoutTemplate, WorkoutLog, LoggedExercise, WorkoutCategory, TemplateType, TemplateExercise, ActiveWorkoutSession } from '../../types';
-import { PPL_CATEGORY_COLORS } from '../../constants';
+import { PPL_CATEGORY_COLORS, PPL_CATEGORY_LABELS } from '../../constants';
 import ExerciseCard from './ExerciseCard';
 
 interface CustomExerciseForm {
@@ -32,10 +32,10 @@ const formatDate = (dateStr: string) => {
   const now = new Date();
   const diffDays = Math.floor((now.getTime() - date.getTime()) / (1000 * 60 * 60 * 24));
 
-  if (diffDays === 0) return 'Today';
-  if (diffDays === 1) return 'Yesterday';
-  if (diffDays < 7) return `${diffDays} days ago`;
-  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  if (diffDays === 0) return '今天';
+  if (diffDays === 1) return '昨天';
+  if (diffDays < 7) return `${diffDays} 天前`;
+  return date.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' });
 };
 
 export default function WorkoutSession({ category, templateType, template, logs, onSave, onEditTemplate, activeWorkout, onUpdateActiveWorkout }: WorkoutSessionProps) {
@@ -225,7 +225,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
     const completedSetsCount = currentExercises.reduce((acc, e) => acc + e.sets.filter(s => s.completed).length, 0);
 
     if (completedSetsCount === 0) {
-      alert('Complete at least one set before saving!');
+      alert('保存前请至少完成一组训练！');
       return;
     }
 
@@ -275,10 +275,10 @@ export default function WorkoutSession({ category, templateType, template, logs,
               <Check size={32} className="text-white" />
             </div>
             <h3 className="font-display text-xl font-bold text-text-primary">
-              Workout Complete!
+              训练已完成！
             </h3>
             <p className="text-text-muted text-sm">
-              {completedSets} sets logged successfully
+              已成功记录 {completedSets} 组训练
             </p>
           </div>
         </div>
@@ -289,15 +289,15 @@ export default function WorkoutSession({ category, templateType, template, logs,
         <div className="flex items-center justify-between mb-3">
           <div>
             <h2 className="font-display text-lg font-bold text-text-primary">
-              {category.charAt(0).toUpperCase() + category.slice(1)} Day
+              {PPL_CATEGORY_LABELS[category]}训练
             </h2>
             {lastWorkout ? (
               <p className="text-sm text-text-muted flex items-center gap-1">
                 <Clock size={14} />
-                Last workout: {formatDate(lastWorkout.date)}
+                上次训练：{formatDate(lastWorkout.date)}
               </p>
             ) : (
-              <p className="text-sm text-text-muted">First workout for this category!</p>
+              <p className="text-sm text-text-muted">该分类下的首次训练！</p>
             )}
           </div>
           <button
@@ -305,15 +305,15 @@ export default function WorkoutSession({ category, templateType, template, logs,
             className="flex items-center gap-2 px-3 py-2 rounded-lg bg-bg-tertiary text-text-muted hover:text-text-primary hover:bg-bg-secondary transition-colors"
           >
             <Edit3 size={16} />
-            <span className="text-sm">Edit Template</span>
+            <span className="text-sm">编辑模板</span>
           </button>
         </div>
 
         {/* Progress bar */}
         <div className="space-y-1">
           <div className="flex justify-between text-xs">
-            <span className="text-text-muted">Progress</span>
-            <span className="text-text-primary font-medium">{completedSets}/{totalSets} sets</span>
+            <span className="text-text-muted">当前进度</span>
+            <span className="text-text-primary font-medium">{completedSets}/{totalSets} 组</span>
           </div>
           <div className="progress-bar">
             <div
@@ -329,7 +329,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
         {/* Template notes */}
         {template.notes && (
           <div className="mt-3 pt-3 border-t border-white/5">
-            <p className="text-xs text-text-muted mb-1">Template Notes</p>
+            <p className="text-xs text-text-muted mb-1">模板备注</p>
             <p className="text-sm text-text-primary whitespace-pre-wrap">{template.notes}</p>
           </div>
         )}
@@ -344,10 +344,10 @@ export default function WorkoutSession({ category, templateType, template, logs,
           >
             <div>
               <p className="font-display font-semibold text-text-primary text-left">
-                Last Workout
+                上次训练回顾
               </p>
               <p className="text-sm text-text-muted">
-                {lastWorkout.exercises.length} exercises · {lastWorkout.exercises.reduce((acc, e) => acc + e.sets.filter(s => s.completed).length, 0)} sets
+                {lastWorkout.exercises.length} 个动作 · {lastWorkout.exercises.reduce((acc, e) => acc + e.sets.filter(s => s.completed).length, 0)} 组
               </p>
             </div>
             {lastWorkoutExpanded ? (
@@ -372,7 +372,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
                           key={set.setNumber}
                           className="px-2 py-1 bg-bg-secondary rounded text-xs text-text-muted"
                         >
-                          {set.reps} reps{set.weight ? ` @ ${set.weight}kg` : ''}
+                          {set.reps} 次{set.weight ? ` @ ${set.weight}kg` : ''}
                         </span>
                       ))}
                     </div>
@@ -385,7 +385,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
 
               {lastWorkout.notes && (
                 <div className="bg-bg-tertiary rounded-lg p-3">
-                  <p className="text-xs text-text-muted mb-1">Notes</p>
+                  <p className="text-xs text-text-muted mb-1">训练备注</p>
                   <p className="text-sm text-text-primary">{lastWorkout.notes}</p>
                 </div>
               )}
@@ -411,7 +411,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
         {showAddExercise ? (
           <div className="card p-4 space-y-4 animate-slide-up">
             <div className="flex items-center justify-between">
-              <h3 className="font-display font-semibold text-text-primary">Add Exercise</h3>
+              <h3 className="font-display font-semibold text-text-primary">添加动作</h3>
               <button
                 onClick={() => setShowAddExercise(false)}
                 className="text-text-muted hover:text-text-primary transition-colors"
@@ -430,7 +430,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
                   setShowExerciseSuggestions(true);
                 }}
                 onFocus={() => setShowExerciseSuggestions(true)}
-                placeholder="Exercise name"
+                placeholder="动作名称"
                 className="w-full"
                 autoFocus
               />
@@ -465,7 +465,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
                           ) : (
                             <User size={14} className="text-accent-info" />
                           )}
-                          <span className="text-xs text-text-muted">{ex.count}x</span>
+                          <span className="text-xs text-text-muted">{ex.count}次</span>
                         </div>
                       </button>
                     ))}
@@ -474,7 +474,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
                     ex.name.toLowerCase().includes(newExercise.name.toLowerCase())
                   ).length === 0 && newExercise.name && (
                     <div className="px-3 py-2 text-text-muted text-sm">
-                      New exercise: "{newExercise.name}"
+                      新动作：「{newExercise.name}」
                     </div>
                   )}
                 </div>
@@ -500,7 +500,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
                 }`}
               >
                 <Dumbbell size={16} />
-                <span className="text-sm">Weighted</span>
+                <span className="text-sm">负重</span>
               </button>
               <button
                 onClick={() => setNewExercise({ ...newExercise, type: 'bodyweight' })}
@@ -511,14 +511,14 @@ export default function WorkoutSession({ category, templateType, template, logs,
                 }`}
               >
                 <User size={16} />
-                <span className="text-sm">Bodyweight</span>
+                <span className="text-sm">自重</span>
               </button>
             </div>
 
             {/* Sets, Reps, Weight inputs */}
             <div className="grid grid-cols-3 gap-3">
               <div>
-                <label className="block text-xs text-text-muted mb-1">Sets</label>
+                <label className="block text-xs text-text-muted mb-1">组数</label>
                 <input
                   type="number"
                   value={newExercise.sets}
@@ -528,7 +528,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
                 />
               </div>
               <div>
-                <label className="block text-xs text-text-muted mb-1">Reps</label>
+                <label className="block text-xs text-text-muted mb-1">次数</label>
                 <input
                   type="number"
                   value={newExercise.reps}
@@ -539,7 +539,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
               </div>
               {newExercise.type === 'weighted' && (
                 <div>
-                  <label className="block text-xs text-text-muted mb-1">Weight (kg)</label>
+                  <label className="block text-xs text-text-muted mb-1">重量 (kg)</label>
                   <input
                     type="number"
                     value={newExercise.weight}
@@ -559,7 +559,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
               className="w-full py-2 rounded-lg bg-accent-primary text-white font-medium hover:bg-accent-primary/90 transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               <Plus size={18} />
-              Add Exercise
+              添加动作
             </button>
           </div>
         ) : (
@@ -568,7 +568,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
             className="w-full py-3 rounded-xl border-2 border-dashed border-white/10 text-text-muted hover:border-white/20 hover:text-text-primary transition-colors flex items-center justify-center gap-2"
           >
             <Plus size={20} />
-            <span>Add Exercise</span>
+            <span>添加动作</span>
           </button>
         )}
       </div>
@@ -578,7 +578,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
         {showNotes ? (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-sm text-text-muted">Workout Notes</span>
+              <span className="text-sm text-text-muted">训练笔记</span>
               <button
                 onClick={() => setShowNotes(false)}
                 className="text-text-muted hover:text-text-primary transition-colors"
@@ -589,7 +589,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
             <textarea
               value={notes}
               onChange={(e) => setNotes(e.target.value)}
-              placeholder="How did the workout feel? Any PRs or struggles?"
+              placeholder="今天训练感觉如何？有没有突破 PR 或需要注意的地方？"
               className="w-full h-24 resize-none"
             />
           </div>
@@ -598,7 +598,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
             onClick={() => setShowNotes(true)}
             className="w-full text-left text-sm text-text-muted hover:text-text-primary transition-colors"
           >
-            + Add notes
+            + 添加训练笔记
           </button>
         )}
       </div>
@@ -611,7 +611,7 @@ export default function WorkoutSession({ category, templateType, template, logs,
         style={{ backgroundColor: categoryColor }}
       >
         <Save size={20} />
-        <span className="font-display font-semibold">Finish Workout</span>
+        <span className="font-display font-semibold">完成训练并保存</span>
       </button>
     </div>
   );

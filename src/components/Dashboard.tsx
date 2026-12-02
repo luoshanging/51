@@ -70,14 +70,14 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
           <div className="relative">
             <div className="flex items-center justify-between mb-4">
               <div>
-                <p className="text-text-muted text-xs uppercase tracking-wider mb-1">Current Phase</p>
+                <p className="text-text-muted text-xs uppercase tracking-wider mb-1">当前阶段</p>
                 <h2 className="font-display text-2xl font-bold text-accent-primary">
                   {currentPhase.name}
                 </h2>
               </div>
               <div className="text-right">
                 <p className="font-display text-3xl font-bold">{daysRemaining}</p>
-                <p className="text-text-muted text-xs">days left</p>
+                <p className="text-text-muted text-xs">剩余天数</p>
               </div>
             </div>
 
@@ -89,8 +89,8 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
             </div>
 
             <div className="flex justify-between text-xs text-text-muted">
-              <span>{currentPhase.calories} kcal</span>
-              <span>{currentPhase.protein}g protein</span>
+              <span>{currentPhase.calories} 千卡</span>
+              <span>{currentPhase.protein}g 蛋白质</span>
             </div>
           </div>
         </div>
@@ -104,7 +104,7 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
           className="card-hover bg-gradient-to-br from-accent-primary/20 to-bg-card text-left"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-text-muted text-xs uppercase tracking-wider">Log Streak</span>
+            <span className="text-text-muted text-xs uppercase tracking-wider">连续记录</span>
             <Scale size={16} className="text-accent-primary" />
           </div>
           <div className="flex items-baseline gap-2">
@@ -112,7 +112,7 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
             {streak.currentStreak > 0 && <span className="text-xl animate-fire">🔥</span>}
           </div>
           <p className="text-text-muted text-xs mt-1">
-            Best: {streak.longestStreak} days · Tap to edit
+            最佳: {streak.longestStreak} 天 · 点击编辑
           </p>
         </button>
 
@@ -122,7 +122,7 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
           className="card-hover bg-gradient-to-br from-accent-success/20 to-bg-card text-left"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-text-muted text-xs uppercase tracking-wider">Workout Streak</span>
+            <span className="text-text-muted text-xs uppercase tracking-wider">连续训练</span>
             <Dumbbell size={16} className="text-accent-success" />
           </div>
           <div className="flex items-baseline gap-2">
@@ -130,7 +130,7 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
             {(workoutStreak?.currentStreak || 0) > 0 && <span className="text-xl animate-fire">💪</span>}
           </div>
           <p className="text-text-muted text-xs mt-1">
-            Best: {workoutStreak?.longestStreak || 0} days · Tap to edit
+            最佳: {workoutStreak?.longestStreak || 0} 天 · 点击编辑
           </p>
         </button>
       </div>
@@ -143,7 +143,7 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
           className="card-hover text-left"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-text-muted text-xs uppercase tracking-wider">Weight</span>
+            <span className="text-text-muted text-xs uppercase tracking-wider">当前体重</span>
             <ChevronRight size={16} className="text-text-muted" />
           </div>
           {latestWeight ? (
@@ -167,7 +167,7 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
               </div>
             </>
           ) : (
-            <p className="text-text-muted text-sm mt-2">No data yet</p>
+            <p className="text-text-muted text-sm mt-2">暂无数据</p>
           )}
         </button>
 
@@ -177,14 +177,14 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
           className="card-hover text-left"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-text-muted text-xs uppercase tracking-wider">Progress</span>
+            <span className="text-text-muted text-xs uppercase tracking-wider">累计变化</span>
             <Target size={16} className="text-text-muted" />
           </div>
           <p className={`stat-value ${totalWeightChange < 0 ? 'text-accent-success' : 'text-text-primary'}`}>
             {totalWeightChange > 0 ? '+' : ''}{totalWeightChange.toFixed(1)}
           </p>
           <p className="text-text-muted text-xs mt-1">
-            from {profile.startingWeight} kg
+            初始 {profile.startingWeight} kg
           </p>
         </button>
 
@@ -194,12 +194,12 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
           className="card-hover text-left"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-text-muted text-xs uppercase tracking-wider">Skills</span>
+            <span className="text-text-muted text-xs uppercase tracking-wider">技能解锁</span>
             <ChevronRight size={16} className="text-text-muted" />
           </div>
           <p className="stat-value">{unlockedSkills}</p>
           <p className="text-text-muted text-xs mt-1">
-            of {totalSkills} unlocked
+            共 {totalSkills} 项已解锁
           </p>
         </button>
 
@@ -209,12 +209,12 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
           className="card-hover text-left"
         >
           <div className="flex items-center justify-between mb-2">
-            <span className="text-text-muted text-xs uppercase tracking-wider">Workouts</span>
+            <span className="text-text-muted text-xs uppercase tracking-wider">累计训练</span>
             <ChevronRight size={16} className="text-text-muted" />
           </div>
           <p className="stat-value">{workoutStreak?.totalDaysLogged || 0}</p>
           <p className="text-text-muted text-xs mt-1">
-            total logged
+            总打卡天数
           </p>
         </button>
       </div>
@@ -222,7 +222,7 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
       {/* Quick Actions */}
       <div className="space-y-3">
         <h3 className="font-display text-sm font-semibold text-text-secondary uppercase tracking-wider">
-          Quick Actions
+          快捷操作
         </h3>
 
         <div className="grid grid-cols-2 gap-3">
@@ -231,14 +231,14 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
             className="btn-primary flex items-center justify-center gap-2"
           >
             <Calendar size={18} />
-            Log Today
+            记录体重
           </button>
           <button
             onClick={() => onNavigate('strength')}
             className="btn-secondary flex items-center justify-center gap-2"
           >
             <Target size={18} />
-            New PR
+            新增 PR
           </button>
         </div>
       </div>
@@ -254,10 +254,10 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
           </div>
           <div className="flex-1">
             <div className="flex items-center justify-between">
-              <h3 className="font-display font-semibold text-text-primary">Recipes & Meal Plan</h3>
+              <h3 className="font-display font-semibold text-text-primary">饮食食谱与轻断食计划</h3>
               <ChevronRight size={18} className="text-text-muted" />
             </div>
-            <p className="text-text-muted text-sm">IF 16:8 · Shakes · Ice Cream · Snacks</p>
+            <p className="text-text-muted text-sm">16:8 轻断食 · 蛋白奶昔 · 冰淇淋 · 加餐</p>
           </div>
         </div>
       </button>
@@ -267,13 +267,13 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
         <div className="space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="font-display text-sm font-semibold text-text-secondary uppercase tracking-wider">
-              Recent PRs
+              近期个人最佳 (PR)
             </h3>
             <button 
               onClick={() => onNavigate('strength')}
               className="text-accent-primary text-xs font-medium"
             >
-              View all
+              查看全部
             </button>
           </div>
           
@@ -289,11 +289,11 @@ export default function Dashboard({ data, phases, onNavigate, onOpenStreakCalend
                   <div>
                     <p className="font-semibold">{pr.exercise}</p>
                     <p className="text-text-muted text-sm">
-                      {pr.type === 'weighted' ? `${pr.reps} × ${pr.weight}kg` : `${pr.reps} reps`}
+                      {pr.type === 'weighted' ? `${pr.reps} 次 × ${pr.weight}kg` : `${pr.reps} 次`}
                     </p>
                   </div>
                   <span className="text-text-muted text-xs">
-                    {new Date(pr.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                    {new Date(pr.date).toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' })}
                   </span>
                 </div>
               ))

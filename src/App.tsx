@@ -205,7 +205,7 @@ function App() {
                 <span className="text-text-primary">ast</span>
               </h1>
               <p className="text-text-muted text-xs">
-                by{' '}
+                由{' '}
                 <a
                   href="https://studionope.nl"
                   target="_blank"
@@ -214,7 +214,7 @@ function App() {
                 >
                   Studio N.O.P.E.
                 </a>
-                {' · Summer 2026'}
+                {' 打造 · 2026'}
               </p>
             </div>
             <div className="flex items-center gap-2">
@@ -237,7 +237,7 @@ function App() {
               <button
                 onClick={toggleTheme}
                 className="p-2 rounded-lg hover:bg-white/5 transition-colors"
-                aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+                aria-label={theme === 'dark' ? '切换到浅色模式' : '切换到深色模式'}
               >
                 {theme === 'dark' ? (
                   <Sun size={20} className="text-text-muted" />
@@ -248,7 +248,7 @@ function App() {
               <button
                 onClick={() => setIsSettingsOpen(true)}
                 className="p-2 rounded-lg hover:bg-white/5 transition-colors"
-                aria-label="Settings"
+                aria-label="设置"
               >
                 <Settings size={20} className="text-text-muted" />
               </button>

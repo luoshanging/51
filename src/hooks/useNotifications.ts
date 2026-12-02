@@ -19,11 +19,11 @@ export interface MealDefinition {
 
 // Default meal schedule (relative to 12:00 start)
 const DEFAULT_MEALS: MealDefinition[] = [
-  { id: 'shake', label: 'Shake', description: 'Protein + fats', offsetHours: 0, offsetMinutes: 0 },
-  { id: 'snack', label: 'Eggs + snack', description: 'Protein + fats', offsetHours: 3, offsetMinutes: 30 },
-  { id: 'dinner', label: 'Dinner', description: 'With family', offsetHours: 6, offsetMinutes: 30 },
-  { id: 'optional', label: 'Optional snack', description: 'Buffer calories', offsetHours: 7, offsetMinutes: 30 },
-  { id: 'fast', label: 'Fast begins', description: 'No more food', offsetHours: 8, offsetMinutes: 0 },
+  { id: 'shake', label: '蛋白奶昔', description: '蛋白质 + 优质脂肪', offsetHours: 0, offsetMinutes: 0 },
+  { id: 'snack', label: '鸡蛋 + 加餐', description: '蛋白质 + 优质脂肪', offsetHours: 3, offsetMinutes: 30 },
+  { id: 'dinner', label: '晚餐', description: '正餐营养', offsetHours: 6, offsetMinutes: 30 },
+  { id: 'optional', label: '可选加餐', description: '补充热量缺口', offsetHours: 7, offsetMinutes: 30 },
+  { id: 'fast', label: '开始断食', description: '今日进食结束', offsetHours: 8, offsetMinutes: 0 },
 ];
 
 const STORAGE_KEY = 'fitness-tracker-notifications';
@@ -181,9 +181,9 @@ export function useNotifications() {
       setState(prev => ({ ...prev, ...newState, permission }));
       saveSettings(newState);
 
-      new Notification('Ballast Reminders Enabled', {
-        body: 'You\'ll be notified at meal times!',
-        icon: '/favicon.svg',
+      new Notification('Ballast 提醒已开启', {
+        body: '到餐点时间时将向你发送提醒！',
+        icon: './favicon.svg',
         tag: 'confirmation',
       });
 
@@ -392,7 +392,7 @@ export function useNotifications() {
 
     new Notification(`🍽️ ${meal.time} - ${meal.label}!`, {
       body: meal.description,
-      icon: '/icon-192.png',
+      icon: './favicon.svg',
       tag: `meal-${meal.id}`,
       requireInteraction: true,
     });
@@ -455,7 +455,7 @@ export function useNotifications() {
   // Test notification function
   const sendTestNotification = useCallback(async () => {
     if (!isSupported) {
-      alert('Notifications not supported in this browser');
+      alert('当前浏览器不支持通知功能');
       return false;
     }
 
@@ -465,7 +465,7 @@ export function useNotifications() {
     }
 
     if (permission !== 'granted') {
-      alert('Notification permission denied. Please enable in browser settings.');
+      alert('通知权限已被拒绝，请在浏览器设置中开启。');
       return false;
     }
 
@@ -473,10 +473,10 @@ export function useNotifications() {
     if ('serviceWorker' in navigator && navigator.serviceWorker.controller) {
       try {
         const registration = await navigator.serviceWorker.ready;
-        await registration.showNotification('Ballast Test', {
-          body: 'Notifications are working! You will receive meal reminders.',
-          icon: '/favicon.svg',
-          badge: '/favicon.svg',
+        await registration.showNotification('Ballast 测试通知', {
+          body: '通知功能正常！你将会按时收到餐点提醒。',
+          icon: './favicon.svg',
+          badge: './favicon.svg',
           tag: 'test-notification',
         });
         return true;
@@ -487,15 +487,15 @@ export function useNotifications() {
 
     // Fallback to regular notification
     try {
-      new Notification('Ballast Test', {
-        body: 'Notifications are working! You will receive meal reminders.',
-        icon: '/favicon.svg',
+      new Notification('Ballast 测试通知', {
+        body: '通知功能正常！你将会按时收到餐点提醒。',
+        icon: './favicon.svg',
         tag: 'test-notification',
       });
       return true;
     } catch (e) {
       console.error('Notification failed:', e);
-      alert('Failed to send notification: ' + e);
+      alert('发送通知失败：' + e);
       return false;
     }
   }, [isSupported]);
